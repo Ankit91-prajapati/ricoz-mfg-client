@@ -1,6 +1,7 @@
 import {
   ClipboardCheck,
   CirclePlus,
+  CreditCard,
   Forklift,
   Handshake,
   House,
@@ -87,6 +88,11 @@ export const navGroups: NavGroup[] = [
     label: "BOM",
     icon: Network,
     children: [{ label: "Bill of Materials", href: "/bom" }],
+  },
+  {
+    label: "Billing",
+    icon: CreditCard,
+    children: [{ label: "Payments & Billing", href: "/payments" }],
   },
 ];
 
