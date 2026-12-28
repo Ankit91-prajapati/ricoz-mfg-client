@@ -1,4 +1,4 @@
-const RAZORPAY_SCRIPT_URL = process.env.RAZORPAY_SCRIPT_URL as string|undifined;
+const RAZORPAY_SCRIPT_URL ="https://checkout.razorpay.com/v1/checkout.js"
 
 export interface RazorpaySuccessResponse {
   razorpay_order_id: string;
