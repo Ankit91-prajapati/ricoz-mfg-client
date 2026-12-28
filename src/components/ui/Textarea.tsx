@@ -10,7 +10,7 @@ export default function Textarea({ label, error, className = "", rows = 3, ...re
   const errorId = error ? `${id}-error` : undefined;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+      <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wider text-[#9EB2DB]">
         {label}
       </label>
       <textarea
@@ -18,10 +18,10 @@ export default function Textarea({ label, error, className = "", rows = 3, ...re
         rows={rows}
         aria-invalid={Boolean(error)}
         aria-describedby={errorId}
-        className={`w-full rounded-lg border bg-[#0d131f] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-400 transition-colors duration-150 ease-out motion-reduce:transition-none focus:outline-none focus:ring-2 ${
+        className={`w-full rounded-lg border bg-[#000521] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-[#9EB2DB] transition-colors duration-150 ease-out motion-reduce:transition-none focus:outline-none focus:ring-2 ${
           error
             ? "border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/25"
-            : "border-slate-700/80 hover:border-slate-600 focus:border-blue-500 focus:ring-blue-500/25"
+            : "border-[#011F65] hover:border-slate-600 focus:border-blue-500 focus:ring-blue-500/25"
         } ${className}`}
         {...rest}
       />

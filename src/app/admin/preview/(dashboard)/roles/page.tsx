@@ -73,7 +73,7 @@ export default function AdminPreviewRolesPage() {
             variant="outline"
             size="sm"
             onClick={() => toast.success("Refreshed role specifications")}
-            className="border-slate-800 bg-[#0c111e] text-slate-300 hover:text-white"
+            className="border-[#011F65] bg-[#020C47] text-[#9EB2DB] hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh Counts
@@ -91,7 +91,7 @@ export default function AdminPreviewRolesPage() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-amber-200">
               Authorization Model Status: Static Schema Enforced
             </h3>
-            <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+            <p className="mt-1 text-xs text-[#9EB2DB] leading-relaxed">
               The application authorization model is governed by MongoDB <code className="text-amber-300">UserModel.role</code> enum (<code className="text-amber-300">&quot;admin&quot; | &quot;user&quot;</code>). Fine-grained dynamic RBAC (custom permission policies, group inheritance, and field-level permissions) requires backend schema extensions.
             </p>
           </div>
@@ -106,7 +106,7 @@ export default function AdminPreviewRolesPage() {
           return (
             <div
               key={role.id}
-              className="flex flex-col rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm"
+              className="flex flex-col rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm"
             >
               <div className="flex items-start justify-between">
                 <div>
@@ -129,24 +129,24 @@ export default function AdminPreviewRolesPage() {
                   <span className="font-mono text-2xl font-bold text-white">
                     {count}
                   </span>
-                  <span className="block font-mono text-[10px] text-slate-400 uppercase">
+                  <span className="block font-mono text-[10px] text-[#9EB2DB] uppercase">
                     Assigned Accounts (Preview)
                   </span>
                 </div>
               </div>
 
-              <p className="mt-3 text-xs text-slate-400 leading-relaxed">
+              <p className="mt-3 text-xs text-[#9EB2DB] leading-relaxed">
                 {role.description}
               </p>
 
-              <div className="mt-3 rounded-lg border border-slate-800/80 bg-[#080d17] p-2.5 font-mono text-[11px] text-slate-300">
+              <div className="mt-3 rounded-lg border border-[#011F65] bg-[#000521] p-2.5 font-mono text-[11px] text-[#9EB2DB]">
                 <span className="text-slate-500 uppercase">Scope: </span>
                 {role.scope}
               </div>
 
               {/* Permissions Checklist */}
-              <div className="mt-5 flex-1 space-y-2 border-t border-slate-800/80 pt-4">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="mt-5 flex-1 space-y-2 border-t border-[#011F65] pt-4">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#9EB2DB]">
                   Enforced Permissions
                 </p>
                 <ul className="space-y-1.5 font-mono text-xs">
@@ -155,7 +155,7 @@ export default function AdminPreviewRolesPage() {
                       key={perm.key}
                       className={`flex items-center gap-2 rounded px-2 py-1 ${
                         perm.active
-                          ? "text-slate-200 bg-slate-900/40"
+                          ? "text-slate-200 bg-[#020C47]/40"
                           : "text-slate-600 line-through"
                       }`}
                     >
@@ -170,7 +170,7 @@ export default function AdminPreviewRolesPage() {
                 </ul>
               </div>
 
-              <div className="mt-5 border-t border-slate-800/80 pt-3 text-right">
+              <div className="mt-5 border-t border-[#011F65] pt-3 text-right">
                 <span className="font-mono text-[11px] text-slate-500">
                   {role.id === "admin"
                     ? "Protected System Role (Immutable)"

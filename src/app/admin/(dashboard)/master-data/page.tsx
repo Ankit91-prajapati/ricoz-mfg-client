@@ -115,7 +115,7 @@ export default function AdminMasterDataPage() {
             variant="outline"
             size="sm"
             onClick={loadAllRegistries}
-            className="border-slate-700 bg-[#0c111e] text-slate-200 hover:text-white"
+            className="border-[#011F65] bg-[#020C47] text-slate-200 hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh Registries
@@ -140,7 +140,7 @@ export default function AdminMasterDataPage() {
 
       {/* Registries Detailed Directory */}
       <div className="space-y-4">
-        <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-300">
+        <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#2078CF]">
           Operational Master Repositories
         </h2>
 
@@ -150,19 +150,19 @@ export default function AdminMasterDataPage() {
             return (
               <div
                 key={r.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#0c111e] p-5 shadow-sm transition hover:border-slate-700"
+                className="flex flex-col justify-between rounded-xl border border-[#011F65] bg-[#020C47] p-5 shadow-sm transition hover:border-[#011F65]"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-[#121826] text-purple-400">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#011F65] bg-[#020C47] text-[#2078CF]">
                         <Icon className="h-4 w-4" />
                       </div>
                       <h3 className="text-sm font-bold text-white tracking-tight">
                         {r.name}
                       </h3>
                     </div>
-                    <span className="font-mono text-[10px] text-slate-300 font-semibold">
+                    <span className="font-mono text-[10px] text-[#9EB2DB] font-semibold">
                       {r.endpoint}
                     </span>
                   </div>
@@ -172,10 +172,10 @@ export default function AdminMasterDataPage() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-800 pt-3">
+                <div className="mt-5 flex items-center justify-between border-t border-[#011F65] pt-3">
                   <span className="font-mono text-xs text-slate-200 font-semibold">
                     {r.loading
-                      ? "Querying…"
+                      ? "Queryingâ€¦"
                       : r.error
                       ? "Standby / Empty"
                       : `${r.count} active entries`}
@@ -183,7 +183,7 @@ export default function AdminMasterDataPage() {
 
                   <Link
                     href={r.route}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-purple-300 hover:text-white"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#2078CF] hover:text-white"
                   >
                     <span>Open Module</span>
                     <ExternalLink className="h-3 w-3" />

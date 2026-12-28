@@ -20,10 +20,10 @@ export default function AdminErrorState({
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-bold text-rose-200">{title}</h3>
-          <p className="mt-1 text-xs text-slate-300">{message}</p>
-          {technicalDetails && <p className="mt-2 font-mono text-[11px] text-slate-300 font-medium">{technicalDetails}</p>}
+          <p className="mt-1 text-xs text-[#9EB2DB]">{message}</p>
+          {technicalDetails && <p className="mt-2 font-mono text-[11px] text-[#9EB2DB] font-medium">{technicalDetails}</p>}
           {onRetry && (
-            <Button variant="outline" size="sm" onClick={onRetry} className="mt-3 border-slate-700">
+            <Button variant="outline" size="sm" onClick={onRetry} className="mt-3 border-[#011F65]">
               Retry
             </Button>
           )}

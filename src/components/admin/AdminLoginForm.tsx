@@ -5,6 +5,7 @@ import { KeyRound, Lock, Mail, ShieldAlert } from "lucide-react";
 import { SignIn } from "@clerk/nextjs";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
+import { ricozClerkAppearance } from "@/lib/clerkAppearance";
 
 export default function AdminLoginForm() {
   const [tab, setTab] = useState<"direct" | "sso">("direct");
@@ -31,7 +32,6 @@ export default function AdminLoginForm() {
         throw new Error(data.message || `Authentication failed with status ${res.status}`);
       }
 
-      // Hard redirect to ensure browser registers the newly minted session cookie
       window.location.href = "/admin";
     } catch (err: unknown) {
       const e = err as Error;
@@ -43,17 +43,17 @@ export default function AdminLoginForm() {
   return (
     <div className="w-full max-w-md mx-auto">
       {/* Tab Switcher */}
-      <div className="flex rounded-xl border border-slate-800 bg-[#0a0f1d] p-1 mb-5">
+      <div className="flex rounded-full border border-[#011F65] bg-[#020C47] p-1 mb-5">
         <button
           type="button"
           onClick={() => {
             setTab("direct");
             setError(null);
           }}
-          className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all ${
+          className={`flex-1 py-2 px-3 rounded-full text-xs font-semibold transition-all duration-200 ease-out ${
             tab === "direct"
-              ? "bg-purple-600/30 border border-purple-500/50 text-white shadow-sm"
-              : "text-slate-400 hover:text-slate-200"
+              ? "bg-[#0E4EB2] text-[#F4F7FF]"
+              : "text-[#9EB2DB] hover:text-[#F4F7FF]"
           }`}
         >
           Direct Admin Access
@@ -64,10 +64,10 @@ export default function AdminLoginForm() {
             setTab("sso");
             setError(null);
           }}
-          className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all ${
+          className={`flex-1 py-2 px-3 rounded-full text-xs font-semibold transition-all duration-200 ease-out ${
             tab === "sso"
-              ? "bg-purple-600/30 border border-purple-500/50 text-white shadow-sm"
-              : "text-slate-400 hover:text-slate-200"
+              ? "bg-[#0E4EB2] text-[#F4F7FF]"
+              : "text-[#9EB2DB] hover:text-[#F4F7FF]"
           }`}
         >
           Clerk SSO Login
@@ -75,7 +75,7 @@ export default function AdminLoginForm() {
       </div>
 
       {tab === "direct" ? (
-        <div className="rounded-2xl border border-slate-800 bg-[#0c111e] p-6 shadow-xl">
+        <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-2xl">
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
               <div className="flex items-start gap-2.5 rounded-lg border border-rose-500/40 bg-rose-950/40 p-3 text-xs text-rose-300">
@@ -109,7 +109,7 @@ export default function AdminLoginForm() {
                 type="submit"
                 variant="primary"
                 loading={loading}
-                className="w-full min-h-[44px] bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm shadow-md"
+                className="w-full min-h-[44px] rounded-full font-semibold text-sm"
               >
                 <KeyRound className="h-4 w-4 mr-2" />
                 Authenticate Admin Session
@@ -119,7 +119,13 @@ export default function AdminLoginForm() {
         </div>
       ) : (
         <div className="flex justify-center">
-          <SignIn path="/admin/login" routing="path" forceRedirectUrl="/admin" signUpUrl="/sign-up" />
+          <SignIn
+            path="/admin/login"
+            routing="path"
+            forceRedirectUrl="/admin"
+            signUpUrl="/sign-up"
+            appearance={ricozClerkAppearance}
+          />
         </div>
       )}
     </div>

@@ -6,7 +6,7 @@ export default function Spinner({ className = "h-6 w-6" }: { className?: string 
 
 export function FullScreenSpinner() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950">
+    <div className="flex min-h-screen items-center justify-center bg-[#000521]">
       <Spinner className="h-8 w-8" />
     </div>
   );

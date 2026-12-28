@@ -96,7 +96,7 @@ export default function PurchaseOrdersPage() {
     setBusyId(order._id);
     try {
       await purchaseOrderService.update(order._id, { status: to });
-      toast.success(`${order.poNumber} → ${findMeta(PO_STATUSES, to).label}`);
+      toast.success(`${order.poNumber} â†’ ${findMeta(PO_STATUSES, to).label}`);
       orders.reload();
     } catch (err) {
       toast.error(getErrorMessage(err, "Could not change status."));
@@ -126,12 +126,12 @@ export default function PurchaseOrdersPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-400 bg-blue-950/60 border border-blue-800/50 px-2 py-0.5 rounded">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2078CF] bg-[#020C47] border border-[#011F65] px-2 py-0.5 rounded">
               PROCUREMENT // PURCHASE ORDERS
             </span>
-            <span className="text-slate-600 font-mono">•</span>
-            <span className="font-mono text-xs text-slate-300 font-semibold">
-              {orders.loading ? "Loading…" : `${filtered.length} of ${orders.items.length} orders tracked`}
+            <span className="text-slate-600 font-mono">â€¢</span>
+            <span className="font-mono text-xs text-[#9EB2DB] font-semibold">
+              {orders.loading ? "Loadingâ€¦" : `${filtered.length} of ${orders.items.length} orders tracked`}
             </span>
           </div>
           <h1 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
@@ -145,14 +145,14 @@ export default function PurchaseOrdersPage() {
             disabled={orders.loading}
             aria-label="Refresh orders"
             title="Refresh orders"
-            className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-2.5 text-slate-200 transition hover:bg-slate-800 hover:text-white disabled:opacity-50"
+            className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-2.5 text-slate-200 transition hover:bg-[#011F65]/60 hover:text-white disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${orders.loading ? "animate-spin" : ""}`} />
           </button>
           <button
             onClick={() => setModal("new")}
             disabled={!ready}
-            className="ui-pressable inline-flex min-h-9.5 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-500 transition disabled:opacity-60"
+            className="ui-pressable inline-flex min-h-9.5 items-center justify-center gap-2 rounded-lg bg-[#0E4EB2] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#2078CF] transition disabled:opacity-60"
           >
             <Plus className="h-4 w-4" /> New Purchase Order
           </button>
@@ -160,9 +160,9 @@ export default function PurchaseOrdersPage() {
       </div>
 
       {/* Unified Procurement Console */}
-      <div className="border border-slate-800/90 bg-[#0b101c] rounded-xl overflow-hidden shadow-xl">
+      <div className="border border-[#011F65] bg-[#020C47] rounded-xl overflow-hidden shadow-xl">
         {/* Integrated Command Strip: Filter pills + Search */}
-        <div className="p-4 border-b border-slate-800/80 bg-[#080d17] flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="p-4 border-b border-[#011F65] bg-[#000521] flex flex-col md:flex-row md:items-center justify-between gap-3">
           <StatusFilterCards options={PO_STATUSES} counts={counts} active={statusFilter} onChange={setStatusFilter} />
 
           <div className="w-full md:w-80">
@@ -170,7 +170,7 @@ export default function PurchaseOrdersPage() {
               label=""
               aria-label="Search purchase orders"
               icon={Search}
-              placeholder="Search PO code, vendor, SKU…"
+              placeholder="Search PO code, vendor, SKUâ€¦"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -179,19 +179,19 @@ export default function PurchaseOrdersPage() {
 
         {/* Data Table */}
         {orders.loading ? (
-          <div className="flex flex-col items-center justify-center p-16 text-slate-300">
-            <Spinner className="h-7 w-7 text-blue-400" />
-            <p className="mt-3 text-xs font-semibold">Querying procurement orders…</p>
+          <div className="flex flex-col items-center justify-center p-16 text-[#9EB2DB]">
+            <Spinner className="h-7 w-7 text-[#2078CF]" />
+            <p className="mt-3 text-xs font-semibold">Querying procurement ordersâ€¦</p>
           </div>
         ) : orders.error ? (
           <div className="p-12 text-center text-rose-400">{orders.error}</div>
         ) : filtered.length === 0 ? (
-          <div className="p-16 text-center text-slate-400">No purchase orders matching criteria.</div>
+          <div className="p-16 text-center text-[#9EB2DB]">No purchase orders matching criteria.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-800/80 bg-[#080d17] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-[#011F65] bg-[#000521] text-[11px] font-bold uppercase tracking-wider text-[#9EB2DB]">
                   <th className="py-3 px-5">Purchase Order</th>
                   <th className="py-3 px-5">Certified Vendor</th>
                   <th className="py-3 px-5">Order Date</th>
@@ -201,7 +201,7 @@ export default function PurchaseOrdersPage() {
                   <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 font-mono">
+              <tbody className="divide-y divide-[#011F65]/60 font-mono">
                 {filtered.map((po) => {
                   const isExp = expanded === po._id;
                   const step = NEXT_STEP[po.status];
@@ -211,15 +211,15 @@ export default function PurchaseOrdersPage() {
 
                   return (
                     <Fragment key={po._id}>
-                      <tr className="hover:bg-slate-800/30 transition-colors">
+                      <tr className="hover:bg-[#011F65]/40 transition-colors">
                         <td className="py-3.5 px-5 font-bold text-white">
                           <button
                             type="button"
                             onClick={() => setExpanded(isExp ? null : po._id)}
-                            className="flex items-center gap-2 hover:text-blue-400 transition"
+                            className="flex items-center gap-2 hover:text-[#2078CF] transition"
                           >
                             <ChevronRight
-                              className={`h-4 w-4 text-blue-400 transition-transform ${isExp ? "rotate-90" : ""}`}
+                              className={`h-4 w-4 text-[#2078CF] transition-transform ${isExp ? "rotate-90" : ""}`}
                             />
                             <span>{po.poNumber}</span>
                           </button>
@@ -228,16 +228,16 @@ export default function PurchaseOrdersPage() {
                           {po.supplier ? (
                             <div>
                               <p className="font-semibold text-white">{po.supplier.name}</p>
-                              <p className="font-mono text-xs text-blue-400">{po.supplier.code}</p>
+                              <p className="font-mono text-xs text-[#2078CF]">{po.supplier.code}</p>
                             </div>
                           ) : (
-                            <span className="text-slate-400">Deleted vendor</span>
+                            <span className="text-[#9EB2DB]">Deleted vendor</span>
                           )}
                         </td>
-                        <td className="py-3.5 px-5 text-slate-300">
+                        <td className="py-3.5 px-5 text-[#9EB2DB]">
                           {formatDate(po.orderDate)}
                         </td>
-                        <td className={`py-3.5 px-5 ${overdue ? "text-rose-400 font-bold" : "text-slate-300"}`}>
+                        <td className={`py-3.5 px-5 ${overdue ? "text-rose-400 font-bold" : "text-[#9EB2DB]"}`}>
                           {formatDate(po.expectedDate)}
                         </td>
                         <td className="py-3.5 px-5 text-right font-bold text-white">
@@ -252,7 +252,7 @@ export default function PurchaseOrdersPage() {
                               <button
                                 onClick={() => advance(po, step.to)}
                                 disabled={isBusy}
-                                className="rounded border border-blue-500/50 bg-blue-600/20 px-2.5 py-1 text-xs font-bold text-blue-300 hover:bg-blue-600 hover:text-white transition disabled:opacity-50"
+                                className="rounded border border-blue-500/50 bg-[#0E4EB2]/20 px-2.5 py-1 text-xs font-bold text-blue-300 hover:bg-[#0E4EB2] hover:text-white transition disabled:opacity-50"
                               >
                                 {isBusy ? <Spinner className="h-3 w-3" /> : step.label}
                               </button>
@@ -261,7 +261,7 @@ export default function PurchaseOrdersPage() {
                               onClick={() => setModal(po)}
                               aria-label="Edit order"
                               title="Edit order"
-                              className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-1.5 text-slate-300 transition hover:border-slate-600 hover:text-white"
+                              className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-1.5 text-[#9EB2DB] transition hover:border-slate-600 hover:text-white"
                             >
                               <Pencil className="h-3.5 w-3.5" />
                             </button>
@@ -270,7 +270,7 @@ export default function PurchaseOrdersPage() {
                               disabled={!canDelete}
                               aria-label="Delete order"
                               title={canDelete ? "Delete order" : "Cannot delete received orders"}
-                              className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-1.5 text-slate-300 transition hover:border-rose-600 hover:bg-rose-950/40 hover:text-rose-400 disabled:opacity-30 disabled:cursor-not-allowed"
+                              className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-1.5 text-[#9EB2DB] transition hover:border-rose-600 hover:bg-rose-950/40 hover:text-rose-400 disabled:opacity-30 disabled:cursor-not-allowed"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -279,14 +279,14 @@ export default function PurchaseOrdersPage() {
                       </tr>
 
                       {isExp && (
-                        <tr className="bg-[#070b14]/90">
+                        <tr className="bg-[#000521]/90">
                           <td colSpan={7} className="px-5 py-4">
-                            <div className="ui-tab-fade rounded-lg border border-slate-800 bg-[#0e1422] p-4 max-w-3xl">
+                            <div className="ui-tab-fade rounded-lg border border-[#011F65] bg-[#020C47] p-4 max-w-3xl">
                               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200 mb-2">
                                 Line Item Breakdown ({po.items.length} items)
                               </h4>
                               <table className="w-full text-xs">
-                                <thead className="border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                <thead className="border-b border-[#011F65] text-[11px] font-semibold uppercase tracking-wider text-[#9EB2DB]">
                                   <tr>
                                     <th className="pb-2 text-left">Part Name & Code</th>
                                     <th className="pb-2 text-right">Quantity</th>
@@ -294,7 +294,7 @@ export default function PurchaseOrdersPage() {
                                     <th className="pb-2 text-right">Total Cost</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-800/60 font-mono">
+                                <tbody className="divide-y divide-[#011F65]/60 font-mono">
                                   {po.items.map((i, idx) => {
                                     const total = (Number(i.quantity) || 0) * (Number(i.unitPrice) || 0);
                                     return (
@@ -306,13 +306,13 @@ export default function PurchaseOrdersPage() {
                                               <span className="font-mono text-xs text-blue-300">[{i.product.code}]</span>
                                             </div>
                                           ) : (
-                                            <span className="text-slate-400">Deleted product</span>
+                                            <span className="text-[#9EB2DB]">Deleted product</span>
                                           )}
                                         </td>
                                         <td className="py-2 text-right font-bold text-white">
-                                          {i.quantity.toLocaleString()} <span className="text-xs font-normal text-slate-300 font-sans">{i.product?.unit ?? "units"}</span>
+                                          {i.quantity.toLocaleString()} <span className="text-xs font-normal text-[#9EB2DB] font-sans">{i.product?.unit ?? "units"}</span>
                                         </td>
-                                        <td className="py-2 text-right text-slate-300">
+                                        <td className="py-2 text-right text-[#9EB2DB]">
                                           {formatMoney(i.unitPrice)}
                                         </td>
                                         <td className="py-2 text-right text-white font-bold">

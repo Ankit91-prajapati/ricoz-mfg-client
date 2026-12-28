@@ -160,10 +160,10 @@ export default function QualityIssueForm({
           onChange={(e) => chooseWorkOrder(e.target.value)}
           error={errors.workOrder}
         >
-          <option value="" disabled>Select work order…</option>
+          <option value="" disabled>Select work orderâ€¦</option>
           {workOrders.map((w) => (
             <option key={w._id} value={w._id}>
-              {w.workOrderNumber}{w.product ? ` — ${w.product.name}` : ""}
+              {w.workOrderNumber}{w.product ? ` â€” ${w.product.name}` : ""}
             </option>
           ))}
         </Select>
@@ -185,7 +185,7 @@ export default function QualityIssueForm({
           <option value="">No machine / General defect</option>
           {machines.map((m) => (
             <option key={m._id} value={m._id}>
-              {m.code} — {m.name}
+              {m.code} â€” {m.name}
             </option>
           ))}
         </Select>
@@ -243,18 +243,18 @@ export default function QualityIssueForm({
       />
       <Textarea
         label="Description"
-        placeholder="Detailed description of the defect found during inspection…"
+        placeholder="Detailed description of the defect found during inspectionâ€¦"
         value={form.description}
         onChange={(e) => update("description", e.target.value)}
       />
       <Textarea
         label="Corrective action"
-        placeholder="Immediate containment or preventive corrective action…"
+        placeholder="Immediate containment or preventive corrective actionâ€¦"
         value={form.correctiveAction}
         onChange={(e) => update("correctiveAction", e.target.value)}
       />
 
-      <div className="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#011F65] pt-5 sm:flex-row sm:justify-end">
         <Button type="button" variant="outline" className="sm:w-auto sm:px-6" onClick={onCancel} disabled={submitting}>
           Cancel
         </Button>

@@ -24,7 +24,7 @@ export default function AddProductPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/products" className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition">
+      <Link href="/products" className="inline-flex items-center gap-2 text-sm font-medium text-[#9EB2DB] hover:text-white transition">
         <ArrowLeft className="h-4 w-4" /> Back to products
       </Link>
       <h1 className="mb-6 mt-3 text-2xl font-bold tracking-tight text-white">Add Product</h1>

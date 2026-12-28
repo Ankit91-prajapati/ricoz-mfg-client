@@ -69,7 +69,7 @@ export default function SupplierForm({ initial, submitLabel, onSubmit, onCancel 
           onChange={(e) => update("code", e.target.value.toUpperCase())} error={errors.code} />
         <Input label="Email" type="email" placeholder="orders@supplier.com" value={form.email}
           onChange={(e) => update("email", e.target.value)} error={errors.email} />
-        <Input label="Phone" type="tel" placeholder="+91 …" value={form.phone}
+        <Input label="Phone" type="tel" placeholder="+91 â€¦" value={form.phone}
           onChange={(e) => update("phone", e.target.value)} />
       </div>
 
@@ -82,7 +82,7 @@ export default function SupplierForm({ initial, submitLabel, onSubmit, onCancel 
         Active
       </label>
 
-      <div className="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#011F65] pt-5 sm:flex-row sm:justify-end">
         <Button type="button" variant="outline" className="sm:w-auto sm:px-6" onClick={onCancel} disabled={submitting}>
           Cancel
         </Button>

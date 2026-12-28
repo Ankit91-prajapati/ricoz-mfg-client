@@ -105,15 +105,15 @@ export default function OperationForm({ initial, workOrders, machines, submitLab
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <Select label="Work order" value={form.workOrder} onChange={(e) => chooseWorkOrder(e.target.value)} error={errors.workOrder}>
-          <option value="" disabled>Select work order…</option>
+          <option value="" disabled>Select work orderâ€¦</option>
           {workOrders.map((w) => (
-            <option key={w._id} value={w._id}>{w.workOrderNumber}{w.product ? ` — ${w.product.name}` : ""}</option>
+            <option key={w._id} value={w._id}>{w.workOrderNumber}{w.product ? ` â€” ${w.product.name}` : ""}</option>
           ))}
         </Select>
         <Select label="Machine (optional)" value={form.machine} onChange={(e) => update("machine", e.target.value)}>
           <option value="">No machine</option>
           {machines.map((m) => (
-            <option key={m._id} value={m._id}>{m.code} — {m.name}</option>
+            <option key={m._id} value={m._id}>{m.code} â€” {m.name}</option>
           ))}
         </Select>
 
@@ -136,7 +136,7 @@ export default function OperationForm({ initial, workOrders, machines, submitLab
       <Textarea label="Notes" placeholder="Anything the next shift should know" value={form.notes}
         onChange={(e) => update("notes", e.target.value)} />
 
-      <div className="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#011F65] pt-5 sm:flex-row sm:justify-end">
         <Button type="button" variant="outline" className="sm:w-auto sm:px-6" onClick={onCancel} disabled={submitting}>
           Cancel
         </Button>

@@ -91,50 +91,50 @@ export default function AdminSettingsPage() {
       />
 
       {/* Security Architecture & Gate Parameters */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
         <div className="flex items-center gap-2">
-          <Shield className="h-4 w-4 text-purple-400" />
-          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-300">
+          <Shield className="h-4 w-4 text-[#2078CF]" />
+          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#2078CF]">
             Security &amp; Session Configuration
           </h2>
         </div>
-        <p className="mt-1 text-xs text-slate-300">
+        <p className="mt-1 text-xs text-[#9EB2DB]">
           Environment-level authentication boundaries for the Private Admin Console.
         </p>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-lg border border-slate-800 bg-[#080d17] p-3.5">
-            <span className="font-mono text-[10px] uppercase text-slate-300 font-bold block">
+          <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
+            <span className="font-mono text-[10px] uppercase text-[#9EB2DB] font-bold block">
               Admin Access Gate
             </span>
             <span className="mt-1 block font-mono text-xs font-bold text-emerald-400">
               CLERK + ROLE
             </span>
-            <p className="mt-1 text-[11px] text-slate-300">
+            <p className="mt-1 text-[11px] text-[#9EB2DB]">
               Server enforces <code className="text-white font-semibold">role = admin</code>
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-800 bg-[#080d17] p-3.5">
-            <span className="font-mono text-[10px] uppercase text-slate-300 font-bold block">
+          <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
+            <span className="font-mono text-[10px] uppercase text-[#9EB2DB] font-bold block">
               Cookie Protection
             </span>
-            <span className="mt-1 block font-mono text-xs font-bold text-purple-300">
+            <span className="mt-1 block font-mono text-xs font-bold text-[#2078CF]">
               MANAGED BY CLERK
             </span>
-            <p className="mt-1 text-[11px] text-slate-300">
+            <p className="mt-1 text-[11px] text-[#9EB2DB]">
               Session cookies handled securely
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-800 bg-[#080d17] p-3.5">
-            <span className="font-mono text-[10px] uppercase text-slate-300 font-bold block">
+          <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
+            <span className="font-mono text-[10px] uppercase text-[#9EB2DB] font-bold block">
               Session Signature
             </span>
             <span className="mt-1 block font-mono text-xs font-bold text-white">
               CLERK JWT
             </span>
-            <p className="mt-1 text-[11px] text-slate-300">
+            <p className="mt-1 text-[11px] text-[#9EB2DB]">
               Short-lived, auto-refreshed token
             </p>
           </div>
@@ -142,11 +142,11 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Backend Link Status */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Server className="h-4 w-4 text-purple-400" />
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-300">
+            <Server className="h-4 w-4 text-[#2078CF]" />
+            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#2078CF]">
               Backend REST API Connectivity
             </h2>
           </div>
@@ -155,20 +155,20 @@ export default function AdminSettingsPage() {
             size="sm"
             onClick={checkConnectivity}
             loading={checkingHealth}
-            className="border-slate-700 bg-[#080d17] text-xs font-semibold text-slate-200"
+            className="border-[#011F65] bg-[#000521] text-xs font-semibold text-slate-200"
           >
             <RefreshCw className="h-3 w-3 mr-1" />
             Test Link
           </Button>
         </div>
 
-        <div className="mt-4 rounded-lg border border-slate-800 bg-[#080d17] p-4">
+        <div className="mt-4 rounded-lg border border-[#011F65] bg-[#000521] p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <span className="font-mono text-xs font-semibold text-slate-200">
                 NEXT_PUBLIC_BACKEND_URL:
               </span>
-              <p className="font-mono text-xs text-purple-300 mt-0.5">
+              <p className="font-mono text-xs text-[#2078CF] mt-0.5">
                 {health?.url || "http://localhost:5000"}
               </p>
             </div>
@@ -184,21 +184,21 @@ export default function AdminSettingsPage() {
               </span>
             </div>
           </div>
-          <p className="mt-2 text-xs text-slate-300 font-mono">
+          <p className="mt-2 text-xs text-[#9EB2DB] font-mono">
             Diagnostics response: {health?.statusText || "Pending verification"}
           </p>
         </div>
       </div>
 
       {/* Organization Metadata Form */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
         <div className="flex items-center gap-2">
-          <Globe className="h-4 w-4 text-purple-400" />
-          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-300">
+          <Globe className="h-4 w-4 text-[#2078CF]" />
+          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#2078CF]">
             Plant &amp; Facility Metadata
           </h2>
         </div>
-        <p className="mt-1 text-xs text-slate-300">
+        <p className="mt-1 text-xs text-[#9EB2DB]">
           Manufacturing organization identity and dispatch contact endpoints.
         </p>
 
@@ -237,9 +237,9 @@ export default function AdminSettingsPage() {
               variant="outline"
               onClick={() => {
                 loadSettings();
-                toast("Reverted to saved values", { icon: "↩️" });
+                toast("Reverted to saved values", { icon: "â†©ï¸" });
               }}
-              className="border-slate-700 text-slate-200"
+              className="border-[#011F65] text-slate-200"
             >
               Reset
             </Button>

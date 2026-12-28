@@ -73,7 +73,7 @@ export default function AdminPreviewAuditLogsPage() {
             <h3 className="text-sm font-bold text-amber-200">
               Audit Logging Pipeline: Visual Demonstration Preview
             </h3>
-            <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+            <p className="mt-1 text-xs text-[#9EB2DB] leading-relaxed">
               Below is a visual simulation of the administrative audit log timeline. The live Express backend requires provisioning of the <code className="text-amber-300">AuditLogModel</code> collection and <code className="text-amber-300">GET /api/v1/audit-logs</code> endpoint before live database events stream here.
             </p>
           </div>
@@ -81,8 +81,8 @@ export default function AdminPreviewAuditLogsPage() {
       </div>
 
       {/* Synthetic Audit Log Table Preview */}
-      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0c111e] shadow-sm">
-        <div className="border-b border-slate-800 bg-[#080d17] px-4 py-3 flex items-center justify-between">
+      <div className="overflow-hidden rounded-xl border border-[#011F65] bg-[#020C47] shadow-sm">
+        <div className="border-b border-[#011F65] bg-[#000521] px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <History className="h-4 w-4 text-amber-400" />
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-white">
@@ -96,7 +96,7 @@ export default function AdminPreviewAuditLogsPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
-            <thead className="border-b border-slate-800 bg-[#060a12] uppercase tracking-wider text-slate-400 text-[11px]">
+            <thead className="border-b border-[#011F65] bg-[#060a12] uppercase tracking-wider text-[#9EB2DB] text-[11px]">
               <tr>
                 <th className="px-4 py-3">Timestamp (UTC)</th>
                 <th className="px-4 py-3">Actor</th>
@@ -106,26 +106,26 @@ export default function AdminPreviewAuditLogsPage() {
                 <th className="px-4 py-3 text-right">IP</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-[#011F65]/60">
               {SYNTHETIC_LOGS.map((log) => (
-                <tr key={log.id} className="transition-colors hover:bg-[#0e1424]">
-                  <td className="px-4 py-3 text-slate-400 text-[11px] whitespace-nowrap">
+                <tr key={log.id} className="transition-colors hover:bg-[#020C47]">
+                  <td className="px-4 py-3 text-[#9EB2DB] text-[11px] whitespace-nowrap">
                     {log.timestamp}
                   </td>
                   <td className="px-4 py-3 font-semibold text-slate-200">
                     {log.actor}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 text-[10px] text-purple-300 font-bold">
+                    <span className="rounded border border-[#011F65] bg-slate-800 px-1.5 py-0.5 text-[10px] text-[#2078CF] font-bold">
                       {log.action}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-slate-300 text-[11px]">
+                  <td className="px-4 py-3 text-[#9EB2DB] text-[11px]">
                     {log.target}
                   </td>
                   <td className="px-4 py-3">
                     <span className="text-[11px] text-emerald-400 font-bold">
-                      ● {log.outcome}
+                      â— {log.outcome}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right text-slate-500 text-[11px]">
@@ -137,7 +137,7 @@ export default function AdminPreviewAuditLogsPage() {
           </table>
         </div>
 
-        <div className="border-t border-slate-800 bg-[#080d17] px-4 py-2 text-right">
+        <div className="border-t border-[#011F65] bg-[#000521] px-4 py-2 text-right">
           <span className="font-mono text-[11px] text-slate-500">
             Showing 4 synthetic audit event entries (Visual Proof of Concept)
           </span>

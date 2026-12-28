@@ -1,35 +1,52 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: var(--font-display), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-ricoz-abyss: #000521;
+  --color-ricoz-midnight: #020C47;
+  --color-ricoz-navy: #011F65;
+  --color-ricoz-royal: #0E4EB2;
+  --color-ricoz-sky: #2078CF;
+  --color-ricoz-text: #F4F7FF;
+  --color-ricoz-muted: #9EB2DB;
 }
 
 @layer base {
   :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    
-    /* Industrial Color System */
-    --background: #06090f;
-    --surface-canvas: #06090f;
-    --surface-panel: #0b101c;
-    --surface-raised: #101626;
-    --surface-inset: #080d17;
-    --surface-card: #0d1322;
-    
-    --border-subtle: #172033;
-    --border-strong: #222e47;
-    --border-active: #3b82f6;
-    
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --text-dim: #64748b;
-    
-    --accent-blue: #2563eb;
-    --accent-blue-hover: #1d4ed8;
-    --accent-blue-subtle: rgba(37, 99, 235, 0.12);
+    color-scheme: dark;
+
+    /* Exact Ricoz Brand Color Palette */
+    --ricoz-abyss: #000521;
+    --ricoz-midnight: #020C47;
+    --ricoz-navy: #011F65;
+    --ricoz-royal: #0E4EB2;
+    --ricoz-sky: #2078CF;
+    --ricoz-text: #F4F7FF;
+    --ricoz-muted: #9EB2DB;
+
+    /* Semantic Surface & Border Tokens */
+    --background: var(--ricoz-abyss);
+    --surface-canvas: var(--ricoz-abyss);
+    --surface-panel: var(--ricoz-midnight);
+    --surface-raised: var(--ricoz-navy);
+    --surface-inset: #00072b;
+    --surface-card: var(--ricoz-midnight);
+
+    --border-subtle: var(--ricoz-navy);
+    --border-strong: rgba(32, 120, 207, 0.35);
+    --border-active: var(--ricoz-sky);
+
+    --text-primary: var(--ricoz-text);
+    --text-secondary: #D4E1FA;
+    --text-muted: var(--ricoz-muted);
+    --text-dim: #738BB8;
+
+    --accent-blue: var(--ricoz-royal);
+    --accent-blue-hover: var(--ricoz-sky);
+    --accent-blue-subtle: rgba(14, 78, 178, 0.18);
 
     /* Motion System Timing & Curves */
     --duration-micro: 140ms;
@@ -43,24 +60,55 @@
   }
 
   * {
-    border-color: var(--border-subtle);
+    border-color: var(--ricoz-navy);
   }
 
   body {
-    background-color: var(--background);
-    color: var(--text-primary);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
-    font-variant-numeric: tabular-nums;
+    background-color: var(--ricoz-abyss);
+    color: var(--ricoz-text);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
   }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Typography & Editorial Utilities */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.ricoz-stroke-text {
+  -webkit-text-stroke: 1.5px #2078CF;
+  color: transparent;
+}
+
+.ricoz-grid-lines {
+  background-image: linear-gradient(
+    to right,
+    rgba(32, 120, 207, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 20% 100%;
+}
+
+/* Tabular Numbers for IDs, Currency, KPIs & Timestamps */
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Precision Scrollbars */
 .theme-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #243048 transparent;
+  scrollbar-color: var(--ricoz-navy) transparent;
 }
 
 .theme-scrollbar::-webkit-scrollbar {
@@ -73,13 +121,13 @@
 }
 
 .theme-scrollbar::-webkit-scrollbar-thumb {
-  background: #243048;
+  background: var(--ricoz-navy);
   border-radius: 3px;
   transition: background 150ms ease-out;
 }
 
 .theme-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #3b4d70;
+  background: var(--ricoz-royal);
 }
 
 /* Engineering Table Grid Lines with Micro-Interactions */
@@ -90,34 +138,34 @@
 }
 
 .industrial-table th {
-  background: #080d17;
-  color: #94a3b8;
+  background: #00072b;
+  color: var(--ricoz-muted);
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 10px 14px;
-  border-bottom: 1px solid #1c263c;
+  letter-spacing: 0.06em;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--ricoz-navy);
   white-space: nowrap;
 }
 
 .industrial-table td {
-  padding: 11px 14px;
-  border-bottom: 1px solid #131b2e;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(1, 31, 101, 0.65);
   font-size: 13px;
-  color: #e2e8f0;
-  transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--ricoz-text);
+  transition: background-color 180ms ease-out;
 }
 
 .industrial-table tr:hover td {
-  background-color: rgba(26, 36, 58, 0.45);
+  background-color: rgba(1, 31, 101, 0.4);
 }
 
 /* =========================================================================
    REUSABLE MOTION SYSTEM & KEYFRAMES
    ========================================================================= */
 
-/* 1. Page Content Transitions */
 .ui-page-transition {
   animation: ui-page-fade-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: opacity, transform;
@@ -126,7 +174,7 @@
 @keyframes ui-page-fade-in {
   from {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -134,10 +182,10 @@
   }
 }
 
-/* 2. Dialog & Modal Transitions */
+/* Dialog & Modal Transitions */
 .ui-dialog-backdrop {
   opacity: 0;
-  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 200ms ease-out;
 }
 
 .ui-dialog-backdrop-enter {
@@ -150,8 +198,8 @@
 
 .ui-dialog-panel {
   opacity: 0;
-  transform: scale(0.97) translateY(8px);
-  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.98) translateY(6px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
   will-change: transform, opacity;
 }
 
@@ -162,13 +210,13 @@
 
 .ui-dialog-panel-exit {
   opacity: 0;
-  transform: scale(0.97) translateY(6px);
+  transform: scale(0.98) translateY(4px);
 }
 
-/* 3. Mobile Navigation Drawer Slide */
+/* Mobile Navigation Drawer Slide */
 .ui-drawer-backdrop {
   opacity: 0;
-  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 200ms ease-out;
 }
 
 .ui-drawer-backdrop-enter {
@@ -181,7 +229,7 @@
 
 .ui-drawer-panel {
   transform: translateX(-100%);
-  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
@@ -193,9 +241,9 @@
   transform: translateX(-100%);
 }
 
-/* 4. Tab and Content Crossfade */
+/* Tab and Content Crossfade */
 .ui-tab-fade {
-  animation: ui-tab-crossfade 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: ui-tab-crossfade 180ms ease-out both;
 }
 
 @keyframes ui-tab-crossfade {
@@ -209,31 +257,28 @@
   }
 }
 
-/* 5. Tactile Micro-Interactions */
+/* Tactile Micro-Interactions */
 .ui-pressable {
-  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  transition: all 200ms ease-out;
 }
 
 .ui-pressable:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .ui-hover-card {
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 200ms ease-out, background-color 200ms ease-out, transform 200ms ease-out;
 }
 
 .ui-hover-card:hover {
-  transform: translateY(-1px);
-  border-color: rgba(59, 130, 246, 0.4);
-  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.5), 0 0 12px -2px rgba(37, 99, 235, 0.15);
+  border-color: var(--ricoz-sky);
 }
 
-/* 6. Accordion Smooth Grid Height Transition */
+/* Accordion Smooth Grid Height Transition */
 .ui-accordion-grid {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: grid-template-rows 200ms ease-out, opacity 180ms ease-out;
   overflow: hidden;
   opacity: 0;
 }
@@ -247,28 +292,7 @@
   min-height: 0;
 }
 
-/* 7. Staggered Entrance Utilities for Dashboard / List Grids */
-.ui-stagger-1 {
-  animation: ui-page-fade-in 240ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
-}
-
-.ui-stagger-2 {
-  animation: ui-page-fade-in 240ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
-}
-
-.ui-stagger-3 {
-  animation: ui-page-fade-in 240ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
-}
-
-.ui-stagger-4 {
-  animation: ui-page-fade-in 240ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
-}
-
-.ui-stagger-5 {
-  animation: ui-page-fade-in 240ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
-}
-
-/* 8. Precision Reduced-Motion Accessibility Override */
+/* Reduced-Motion Accessibility Override */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -282,47 +306,43 @@
   .ui-pressable:active {
     transform: none !important;
   }
-
-  .ui-hover-card:hover {
-    transform: none !important;
-  }
 }
 
-
-/* 9. Clerk Dark Theme & High-Contrast Typography Enforcements */
+/* Clerk Dark Theme & High-Contrast Typography Enforcements */
 .cl-userButtonOuterIdentifier {
-  color: #f8fafc !important;
+  color: #F4F7FF !important;
   font-weight: 600 !important;
   font-size: 12px !important;
   letter-spacing: -0.01em !important;
 }
 
 .cl-userButtonTrigger {
-  color: #f8fafc !important;
+  color: #F4F7FF !important;
 }
 
 .cl-userButtonAvatarBox {
-  border-radius: 8px !important;
+  border-radius: 9999px !important;
+  border: 1px solid #011F65 !important;
 }
 
 .cl-userPreviewSecondaryIdentifier {
-  color: #cbd5e1 !important;
+  color: #9EB2DB !important;
   font-family: var(--font-mono) !important;
   font-size: 11px !important;
 }
 
 .cl-userPreviewMainIdentifier {
-  color: #ffffff !important;
+  color: #F4F7FF !important;
   font-weight: 700 !important;
 }
 
 .cl-userButtonPopoverCard {
-  background-color: #0b101c !important;
-  border: 1px solid #1e293b !important;
-  color: #f8fafc !important;
+  background-color: #020C47 !important;
+  border: 1px solid #011F65 !important;
+  color: #F4F7FF !important;
 }
 
-/* 10. Date Input Calendar Picker Indicator Styling */
+/* Date Input Calendar Picker Indicator Styling */
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   filter: invert(1);

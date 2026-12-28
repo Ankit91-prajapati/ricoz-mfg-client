@@ -10,14 +10,14 @@ interface Props {
 /** Integrated industrial filter bar with dot indicators and live counts. */
 export default function StatusFilterCards({ options, counts, active, onChange }: Props) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-slate-800 bg-[#080d17]">
+    <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-[#011F65] bg-[#000521]">
       <button
         type="button"
         onClick={() => onChange("")}
         className={`ui-pressable inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold font-mono transition-all duration-150 ${
           active === ""
-            ? "bg-blue-600 text-white shadow-xs"
-            : "text-slate-300 hover:bg-[#121826] hover:text-white"
+            ? "bg-[#0E4EB2] text-white shadow-xs"
+            : "text-[#9EB2DB] hover:bg-[#020C47] hover:text-white"
         }`}
       >
         <span>ALL</span>
@@ -37,13 +37,13 @@ export default function StatusFilterCards({ options, counts, active, onChange }:
             className={`ui-pressable inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150 ${
               isActive
                 ? "bg-[#162238] border border-blue-500/60 text-blue-200 shadow-2xs shadow-blue-500/10"
-                : "text-slate-300 hover:bg-[#121826] hover:text-white border border-transparent"
+                : "text-[#9EB2DB] hover:bg-[#020C47] hover:text-white border border-transparent"
             }`}
           >
             <span className={`h-2 w-2 rounded-full transition-transform duration-150 ${o.dot} ${isActive ? "scale-110" : ""}`} />
             <span>{o.label}</span>
             <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded tabular-nums transition-colors duration-150 ${
-              isActive ? "bg-blue-900/60 text-blue-200" : "bg-slate-800/80 text-slate-400"
+              isActive ? "bg-blue-900/60 text-blue-200" : "bg-slate-800/80 text-[#9EB2DB]"
             }`}>
               {count}
             </span>

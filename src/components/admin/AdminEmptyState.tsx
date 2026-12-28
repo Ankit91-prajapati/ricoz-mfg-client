@@ -13,12 +13,12 @@ export default function AdminEmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 bg-[#0c111e] px-6 py-12 text-center">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-[#121826] text-slate-400">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#011F65] bg-[#020C47] px-6 py-12 text-center">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#011F65] bg-[#020C47] text-[#9EB2DB]">
         <Icon className="h-5 w-5" />
       </div>
       <h3 className="mt-3 text-sm font-bold text-slate-200">{title}</h3>
-      {description && <p className="mt-1 max-w-md text-xs text-slate-400">{description}</p>}
+      {description && <p className="mt-1 max-w-md text-xs text-[#9EB2DB]">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );

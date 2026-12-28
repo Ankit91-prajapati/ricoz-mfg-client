@@ -141,7 +141,7 @@ export default function ConfirmDialog({
         <div
           className={`ui-dialog-panel ${
             open ? "ui-dialog-panel-enter" : "ui-dialog-panel-exit"
-          } relative my-auto w-full max-w-md overflow-hidden rounded-xl border border-slate-700/90 bg-[#0c111e] p-5 shadow-2xl shadow-black/80 sm:p-6 text-left`}
+          } relative my-auto w-full max-w-md overflow-hidden rounded-xl border border-[#011F65]/90 bg-[#020C47] p-5 shadow-2xl shadow-black/80 sm:p-6 text-left`}
         >
           <div className="flex items-start gap-4">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-400">
@@ -151,7 +151,7 @@ export default function ConfirmDialog({
               <h2 id={titleId} className="font-semibold text-white tracking-tight">
                 {open ? title : renderedTitle}
               </h2>
-              <p className="mt-1 text-sm text-slate-300">{open ? message : renderedMessage}</p>
+              <p className="mt-1 text-sm text-[#9EB2DB]">{open ? message : renderedMessage}</p>
             </div>
           </div>
           <div className="mt-6 flex justify-end gap-3">

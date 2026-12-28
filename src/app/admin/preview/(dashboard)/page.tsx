@@ -45,7 +45,7 @@ export default function AdminPreviewOverviewPage() {
             size="sm"
             onClick={handleRefresh}
             loading={isRefreshing}
-            className="border-slate-800 bg-[#0c111e] text-slate-300 hover:text-white"
+            className="border-[#011F65] bg-[#020C47] text-[#9EB2DB] hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh Telemetry
@@ -91,21 +91,21 @@ export default function AdminPreviewOverviewPage() {
       {/* Quick Action Dispatch & Master Data Overview */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Working Quick Shortcuts */}
-        <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+        <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
           <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">
             Administrative Shortcuts
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[#9EB2DB]">
             Preview navigation across operational management modules.
           </p>
 
           <div className="mt-4 space-y-2">
             <Link
               href="/admin/preview/users"
-              className="ui-pressable group flex items-center justify-between rounded-lg border border-slate-800 bg-[#080d17] p-3 text-xs text-slate-200 transition hover:border-slate-700 hover:bg-[#0e1424]"
+              className="ui-pressable group flex items-center justify-between rounded-lg border border-[#011F65] bg-[#000521] p-3 text-xs text-slate-200 transition hover:border-[#011F65] hover:bg-[#020C47]"
             >
               <div className="flex items-center gap-2.5">
-                <Users className="h-4 w-4 text-blue-400" />
+                <Users className="h-4 w-4 text-[#2078CF]" />
                 <span className="font-semibold">User Directory</span>
               </div>
               <ArrowRight className="h-3.5 w-3.5 text-slate-500 transition-transform group-hover:translate-x-1" />
@@ -113,10 +113,10 @@ export default function AdminPreviewOverviewPage() {
 
             <Link
               href="/admin/preview/roles"
-              className="ui-pressable group flex items-center justify-between rounded-lg border border-slate-800 bg-[#080d17] p-3 text-xs text-slate-200 transition hover:border-slate-700 hover:bg-[#0e1424]"
+              className="ui-pressable group flex items-center justify-between rounded-lg border border-[#011F65] bg-[#000521] p-3 text-xs text-slate-200 transition hover:border-[#011F65] hover:bg-[#020C47]"
             >
               <div className="flex items-center gap-2.5">
-                <KeyRound className="h-4 w-4 text-purple-400" />
+                <KeyRound className="h-4 w-4 text-[#2078CF]" />
                 <span className="font-semibold">Roles &amp; Permissions Matrix</span>
               </div>
               <ArrowRight className="h-3.5 w-3.5 text-slate-500 transition-transform group-hover:translate-x-1" />
@@ -124,7 +124,7 @@ export default function AdminPreviewOverviewPage() {
 
             <Link
               href="/admin/preview/master-data"
-              className="ui-pressable group flex items-center justify-between rounded-lg border border-slate-800 bg-[#080d17] p-3 text-xs text-slate-200 transition hover:border-slate-700 hover:bg-[#0e1424]"
+              className="ui-pressable group flex items-center justify-between rounded-lg border border-[#011F65] bg-[#000521] p-3 text-xs text-slate-200 transition hover:border-[#011F65] hover:bg-[#020C47]"
             >
               <div className="flex items-center gap-2.5">
                 <Database className="h-4 w-4 text-emerald-400" />
@@ -136,30 +136,30 @@ export default function AdminPreviewOverviewPage() {
         </div>
 
         {/* Live System Connectivity Card */}
-        <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm lg:col-span-2">
+        <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm lg:col-span-2">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">
                 Service Connectivity Diagnostics (Preview)
               </h2>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[#9EB2DB]">
                 Visual inspection of environment endpoints and authentication services.
               </p>
             </div>
             <Button
               variant="outline"
               size="sm"
-              onClick={() => toast("Preview ping: 12ms (Simulated)", { icon: "⚡" })}
-              className="border-slate-800 bg-[#080d17] text-xs text-slate-300"
+              onClick={() => toast("Preview ping: 12ms (Simulated)", { icon: "âš¡" })}
+              className="border-[#011F65] bg-[#000521] text-xs text-[#9EB2DB]"
             >
               Test Ping
             </Button>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-slate-800/80 bg-[#080d17] p-3.5">
+            <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-300">Ricoz Express REST API</span>
+                <span className="text-xs font-semibold text-[#9EB2DB]">Ricoz Express REST API</span>
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-400">
                   <CheckCircle2 className="h-3.5 w-3.5" /> PREVIEW SANDBOX
                 </span>
@@ -167,14 +167,14 @@ export default function AdminPreviewOverviewPage() {
               <p className="mt-1.5 font-mono text-[11px] text-slate-500 truncate">
                 Simulated Sandbox (No external network required)
               </p>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-1 text-[11px] text-[#9EB2DB]">
                 Status: Safe read-only inspection mode
               </p>
             </div>
 
-            <div className="rounded-lg border border-slate-800/80 bg-[#080d17] p-3.5">
+            <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-300">Admin Session Gate</span>
+                <span className="text-xs font-semibold text-[#9EB2DB]">Admin Session Gate</span>
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-300">
                   <CheckCircle2 className="h-3.5 w-3.5" /> PREVIEW MODE
                 </span>
@@ -182,7 +182,7 @@ export default function AdminPreviewOverviewPage() {
               <p className="mt-1.5 font-mono text-[11px] text-slate-500">
                 Access: Public Read-Only Inspection
               </p>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-1 text-[11px] text-[#9EB2DB]">
                 Security: Live production routes stay locked
               </p>
             </div>
@@ -191,13 +191,13 @@ export default function AdminPreviewOverviewPage() {
       </div>
 
       {/* Truthful Administrative Activity Log */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">
               Administrative Activity Ledger
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[#9EB2DB]">
               Audit trail of configuration updates and privilege changes.
             </p>
           </div>
@@ -205,7 +205,7 @@ export default function AdminPreviewOverviewPage() {
             href="/admin/preview/audit-logs"
             className="text-xs font-semibold text-amber-400 hover:text-amber-300 transition"
           >
-            Inspect Pipeline →
+            Inspect Pipeline â†’
           </Link>
         </div>
 

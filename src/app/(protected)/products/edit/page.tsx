@@ -25,31 +25,31 @@ function ProductPicker() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/products" className="inline-flex items-center gap-2 mb-4 text-sm font-medium text-slate-300 hover:text-white transition">
+      <Link href="/products" className="inline-flex items-center gap-2 mb-4 text-sm font-medium text-[#9EB2DB] hover:text-white transition">
         <ArrowLeft className="h-4 w-4" /> Back to products
       </Link>
       <h1 className="text-2xl font-bold tracking-tight text-white">Edit Product</h1>
-      <p className="mb-6 mt-1 text-sm text-slate-300">Choose the product you want to edit.</p>
+      <p className="mb-6 mt-1 text-sm text-[#9EB2DB]">Choose the product you want to edit.</p>
 
-      <Input label="" aria-label="Search products" icon={Search} placeholder="Search by name or code…"
+      <Input label="" aria-label="Search products" icon={Search} placeholder="Search by name or codeâ€¦"
         value={search} onChange={(e) => setSearch(e.target.value)} />
 
-      <div className="mt-4 divide-y divide-slate-800 overflow-hidden rounded-xl border border-slate-800/90 bg-[#0c111e] shadow-xl">
+      <div className="mt-4 divide-y divide-[#011F65] overflow-hidden rounded-xl border border-[#011F65] bg-[#020C47] shadow-xl">
         {loading ? (
           <div className="flex justify-center p-12"><Spinner /></div>
         ) : error ? (
           <p className="p-8 text-center text-red-400">{error}</p>
         ) : filtered.length === 0 ? (
-          <p className="p-8 text-center text-slate-400">No products found.</p>
+          <p className="p-8 text-center text-[#9EB2DB]">No products found.</p>
         ) : (
           filtered.map((p) => (
             <Link key={p._id} href={`/products/edit?id=${p._id}`}
-              className="flex items-center justify-between px-5 py-3.5 hover:bg-slate-800/40 transition">
+              className="flex items-center justify-between px-5 py-3.5 hover:bg-[#011F65]/60/40 transition">
               <div>
                 <p className="font-semibold text-slate-100">{p.name}</p>
-                <p className="font-mono text-xs text-slate-400">{p.code}</p>
+                <p className="font-mono text-xs text-[#9EB2DB]">{p.code}</p>
               </div>
-              <span className="rounded-md border border-slate-700/80 bg-[#121826] px-2.5 py-1 text-xs font-medium text-slate-300">{productTypeLabel(p.type)}</span>
+              <span className="rounded-md border border-[#011F65] bg-[#020C47] px-2.5 py-1 text-xs font-medium text-[#9EB2DB]">{productTypeLabel(p.type)}</span>
             </Link>
           ))
         )}
@@ -88,7 +88,7 @@ function EditProduct({ id }: { id: string }) {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/products" className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition">
+      <Link href="/products" className="inline-flex items-center gap-2 text-sm font-medium text-[#9EB2DB] hover:text-white transition">
         <ArrowLeft className="h-4 w-4" /> Back to products
       </Link>
       <h1 className="mb-6 mt-3 text-2xl font-bold tracking-tight text-white">Edit Product</h1>

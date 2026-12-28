@@ -116,9 +116,9 @@ export default function MaintenanceForm({ initial, machines, assignees, submitLa
         <Input label="Maintenance number" className="uppercase" value={form.maintenanceNumber}
           onChange={(e) => update("maintenanceNumber", e.target.value.toUpperCase())} error={errors.maintenanceNumber} />
         <Select label="Machine" value={form.machine} onChange={(e) => update("machine", e.target.value)} error={errors.machine}>
-          <option value="" disabled>Select machine…</option>
+          <option value="" disabled>Select machineâ€¦</option>
           {machines.map((m) => (
-            <option key={m._id} value={m._id}>{m.code} — {m.name}</option>
+            <option key={m._id} value={m._id}>{m.code} â€” {m.name}</option>
           ))}
         </Select>
 
@@ -151,7 +151,7 @@ export default function MaintenanceForm({ initial, machines, assignees, submitLa
       <Textarea label="Notes" placeholder="Parts used, findings, follow-ups" value={form.notes}
         onChange={(e) => update("notes", e.target.value)} />
 
-      <div className="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#011F65] pt-5 sm:flex-row sm:justify-end">
         <Button type="button" variant="outline" className="sm:w-auto sm:px-6" onClick={onCancel} disabled={submitting}>
           Cancel
         </Button>

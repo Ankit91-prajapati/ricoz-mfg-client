@@ -160,7 +160,7 @@ export default function AdminUsersPage() {
             size="sm"
             onClick={fetchUsers}
             loading={loading}
-            className="border-slate-700 bg-[#0c111e] text-slate-200 hover:text-white"
+            className="border-[#011F65] bg-[#020C47] text-slate-200 hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh Directory
@@ -169,13 +169,13 @@ export default function AdminUsersPage() {
       />
 
       {/* Filter and Search Bar */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-4 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-4 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="w-full sm:max-w-xs">
             <Input
               label=""
               aria-label="Search users"
-              placeholder="Filter by name, email, or ID…"
+              placeholder="Filter by name, email, or IDâ€¦"
               icon={Search}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -187,7 +187,7 @@ export default function AdminUsersPage() {
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="h-9.5 rounded-lg border border-slate-700 bg-[#0d131f] px-3 font-mono text-xs text-slate-200 focus:border-purple-500 focus:outline-none"
+              className="h-9.5 rounded-lg border border-[#011F65] bg-[#000521] px-3 font-mono text-xs text-slate-200 focus:border-purple-500 focus:outline-none"
             >
               <option value="all">All Roles</option>
               <option value="admin">Administrators</option>
@@ -200,7 +200,7 @@ export default function AdminUsersPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9.5 rounded-lg border border-slate-700 bg-[#0d131f] px-3 font-mono text-xs text-slate-200 focus:border-purple-500 focus:outline-none"
+              className="h-9.5 rounded-lg border border-[#011F65] bg-[#000521] px-3 font-mono text-xs text-slate-200 focus:border-purple-500 focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active Accounts</option>
@@ -214,9 +214,9 @@ export default function AdminUsersPage() {
 
       {/* Data Table / Content State */}
       {loading ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-slate-800 bg-[#0c111e] p-16">
-          <Spinner className="h-8 w-8 text-purple-400" />
-          <p className="mt-3 font-mono text-xs text-slate-300">Loading user records from database…</p>
+        <div className="flex flex-col items-center justify-center rounded-xl border border-[#011F65] bg-[#020C47] p-16">
+          <Spinner className="h-8 w-8 text-[#2078CF]" />
+          <p className="mt-3 font-mono text-xs text-[#9EB2DB]">Loading user records from databaseâ€¦</p>
         </div>
       ) : error ? (
         <AdminErrorState
@@ -251,9 +251,9 @@ export default function AdminUsersPage() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0c111e] shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-[#011F65] bg-[#020C47] shadow-sm">
           <div className="overflow-x-auto theme-scrollbar"><table className="w-full text-left text-xs min-w-[720px]">
-              <thead className="border-b border-slate-800 bg-[#080d17] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-[#011F65] bg-[#000521] text-[11px] font-semibold uppercase tracking-wider text-[#9EB2DB]">
                 <tr>
                   <th className="px-4 py-3 font-bold">User</th>
                   <th className="px-4 py-3 font-bold">Role</th>
@@ -263,19 +263,19 @@ export default function AdminUsersPage() {
                   <th className="px-4 py-3 text-right font-bold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-[#011F65]">
                 {filteredUsers.map((u) => (
-                  <tr key={u._id} className="transition-colors hover:bg-[#0e1424]">
+                  <tr key={u._id} className="transition-colors hover:bg-[#020C47]">
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#121826] text-slate-200">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#011F65] bg-[#020C47] text-slate-200">
                           <User className="h-3.5 w-3.5" />
                         </div>
                         <div className="min-w-0">
                           <span className="block font-bold text-white truncate">
                             {u.username || u.name || "Unnamed Employee"}
                           </span>
-                          <span className="block text-xs text-slate-300 truncate">
+                          <span className="block text-xs text-[#9EB2DB] truncate">
                             {u.email}
                           </span>
                         </div>
@@ -322,8 +322,8 @@ export default function AdminUsersPage() {
                       )}
                     </td>
 
-                    <td className="px-4 py-3.5 text-slate-300 text-[11px]">
-                      {u.createdAt ? formatDate(u.createdAt) : "—"}
+                    <td className="px-4 py-3.5 text-[#9EB2DB] text-[11px]">
+                      {u.createdAt ? formatDate(u.createdAt) : "â€”"}
                     </td>
 
                     <td className="px-4 py-3.5 text-right">
@@ -344,9 +344,9 @@ export default function AdminUsersPage() {
                           size="sm"
                           onClick={() => handleOpenRoleModal(u)}
                           title="Modify Role"
-                          className="h-7 px-2 text-[11px] border-slate-700 bg-[#0d131f] text-slate-200 hover:text-white"
+                          className="h-7 px-2 text-[11px] border-[#011F65] bg-[#000521] text-slate-200 hover:text-white"
                         >
-                          <KeyRound className="h-3 w-3 mr-1 text-purple-400" />
+                          <KeyRound className="h-3 w-3 mr-1 text-[#2078CF]" />
                           Role
                         </Button>
 
@@ -380,8 +380,8 @@ export default function AdminUsersPage() {
             </table>
           </div>
 
-          <div className="border-t border-slate-800 bg-[#080d17] px-4 py-2.5 text-right">
-            <span className="font-mono text-[11px] text-slate-300 font-semibold">
+          <div className="border-t border-[#011F65] bg-[#000521] px-4 py-2.5 text-right">
+            <span className="font-mono text-[11px] text-[#9EB2DB] font-semibold">
               Showing {filteredUsers.length} of {users.length} accounts
             </span>
           </div>
@@ -396,21 +396,21 @@ export default function AdminUsersPage() {
           title="Account Profile Inspection"
         >
           <div className="space-y-4 text-xs">
-            <div className="rounded-lg border border-slate-800 bg-[#080d17] p-4 space-y-3">
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-300">Database ID:</span>
+            <div className="rounded-lg border border-[#011F65] bg-[#000521] p-4 space-y-3">
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Database ID:</span>
                 <span className="text-white font-mono select-all">{selectedUser._id}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-300">Username:</span>
-                <span className="font-bold text-white">{selectedUser.username || selectedUser.name || "—"}</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Username:</span>
+                <span className="font-bold text-white">{selectedUser.username || selectedUser.name || "â€”"}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-300">Email Address:</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Email Address:</span>
                 <span className="font-bold text-white">{selectedUser.email}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-300">Role Privilege:</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Role Privilege:</span>
                 <AdminStatusBadge
                   variant={
                     selectedUser.role === "admin"
@@ -423,27 +423,27 @@ export default function AdminUsersPage() {
                   {selectedUser.role.toUpperCase()}
                 </AdminStatusBadge>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-300">Account State:</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Account State:</span>
                 <span className={selectedUser.isActive !== false ? "text-emerald-400 font-bold" : "text-rose-400 font-bold"}>
                   {selectedUser.isActive !== false ? "ACTIVE" : "SUSPENDED"}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-300">Email Verification:</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Email Verification:</span>
                 <span className={selectedUser.isemailVerified ? "text-emerald-400 font-bold" : "text-amber-300 font-medium"}>
                   {selectedUser.isemailVerified ? "CONFIRMED" : "PENDING"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-300">Registered At:</span>
+                <span className="text-[#9EB2DB]">Registered At:</span>
                 <span className="text-slate-200">
-                  {selectedUser.createdAt ? formatDate(selectedUser.createdAt) : "—"}
+                  {selectedUser.createdAt ? formatDate(selectedUser.createdAt) : "â€”"}
                 </span>
               </div>
             </div>
 
-            <div className="rounded-lg border border-purple-500/30 bg-purple-500/10 p-3 text-[11px] text-purple-200 font-semibold">
+            <div className="rounded-lg border border-[#011F65] bg-[#020C47] p-3 text-[11px] text-[#F4F7FF] font-semibold">
               <strong>Security Policy:</strong> Passwords, session tokens, and cryptographic secrets are strictly excluded from client responses.
             </div>
           </div>
@@ -463,7 +463,7 @@ export default function AdminUsersPage() {
             </p>
 
             <div>
-              <label className="block text-slate-300 font-semibold mb-2">Select Target Role:</label>
+              <label className="block text-[#9EB2DB] font-semibold mb-2">Select Target Role:</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {[
                   { id: "admin", label: "Administrator", tier: "Core Platform", desc: "Full console access & user governance" },
@@ -478,27 +478,27 @@ export default function AdminUsersPage() {
                     className={`rounded-lg border p-3 text-left transition ${
                       selectedRole === r.id
                         ? "border-purple-500 bg-purple-500/20 text-white font-bold ring-1 ring-purple-500"
-                        : "border-slate-800 bg-[#080d17] text-slate-300 hover:border-slate-700 hover:bg-[#0c1222]"
+                        : "border-[#011F65] bg-[#000521] text-[#9EB2DB] hover:border-[#011F65] hover:bg-[#020C47]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="block font-bold text-sm text-white">{r.label}</span>
-                      <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded border border-slate-700 bg-slate-800 text-slate-300">
+                      <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded border border-[#011F65] bg-slate-800 text-[#9EB2DB]">
                         {r.tier}
                       </span>
                     </div>
-                    <span className="mt-1 block text-xs text-slate-300 leading-snug">{r.desc}</span>
+                    <span className="mt-1 block text-xs text-[#9EB2DB] leading-snug">{r.desc}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-[#080d17] p-2.5 text-[11px] text-slate-400">
+            <div className="rounded-lg border border-[#011F65] bg-[#000521] p-2.5 text-[11px] text-[#9EB2DB]">
               <span className="text-amber-300 font-semibold">Persistence Requirement: </span>
               Role updates are committed directly to the backend database. If MongoDB is offline, administrative writes fail safely with HTTP 503 to prevent non-persistent state drift.
             </div>
 
-            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-3 border-t border-slate-800">
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-3 border-t border-[#011F65]">
               <Button
                 variant="outline"
                 size="sm"

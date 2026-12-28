@@ -15,25 +15,27 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const dashActive = pathname === dashboardItem.href;
 
   return (
-    <nav className="flex h-full w-72 flex-col border-r border-slate-800/80 bg-[#0b0f1a] shadow-xl select-none">
+    <nav className="flex h-full w-72 flex-col border-r border-[#011F65] bg-[#020C47] select-none">
       {/* Brand Header */}
-      <div className="flex h-15 shrink-0 items-center justify-between border-b border-slate-800/80 px-4">
+      <div className="flex h-15 shrink-0 items-center justify-between border-b border-[#011F65] px-4">
         <Link
           href="/dashboard"
           onClick={onNavigate}
-          className="group flex items-center gap-3 rounded-lg p-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="group flex items-center gap-3 rounded-lg p-1 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2078CF]"
         >
-          <span className="flex h-8.5 w-8.5 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs transition-transform duration-150 group-hover:scale-105 group-active:scale-95">
+          <span className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#0E4EB2] text-[#F4F7FF] transition-colors duration-200 ease-out group-hover:bg-[#2078CF]">
             <Factory className="h-4 w-4" />
           </span>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-base font-bold tracking-tight text-white">Ricoz</span>
-              <span className="rounded border border-slate-700 bg-slate-800/90 px-1.5 py-0.2 text-[9px] font-semibold text-slate-200">
-                ERP
+              <span className="font-display text-base font-bold tracking-tight text-[#F4F7FF]">
+                Ricoz
+              </span>
+              <span className="rounded-full border border-[#011F65] bg-[#000521] px-1.5 py-0.2 font-mono text-[9px] font-semibold text-[#2078CF]">
+                MFG
               </span>
             </div>
-            <span className="block text-[11px] font-medium text-slate-400">
+            <span className="block text-[11px] font-medium text-[#9EB2DB]">
               Manufacturing OS
             </span>
           </div>
@@ -41,21 +43,25 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       {/* Navigation Scrollable Body */}
-      <div className="theme-scrollbar flex-1 space-y-1.5 overflow-y-auto px-3 py-3">
+      <div className="theme-scrollbar flex-1 space-y-1.5 overflow-y-auto px-3 py-3.5">
         {/* Dashboard Command Link */}
         <div
-          className={`flex items-center rounded-lg border transition-all duration-150 ${
+          className={`flex items-center rounded-lg border transition-all duration-200 ease-out ${
             dashActive
-              ? "border-blue-500/50 bg-[#162136] text-blue-200 shadow-xs font-medium"
-              : "border-transparent text-slate-300 hover:border-slate-800 hover:bg-[#121826] hover:text-white"
+              ? "border-[#2078CF]/50 bg-[#0E4EB2] text-[#F4F7FF] font-semibold"
+              : "border-transparent text-[#9EB2DB] hover:border-[#011F65] hover:bg-[#011F65]/60 hover:text-[#F4F7FF]"
           }`}
         >
           <Link
             href={dashboardItem.href}
             onClick={onNavigate}
-            className="ui-pressable flex min-h-9.5 flex-1 items-center gap-3 rounded-lg px-3 py-2 text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            className="ui-pressable flex min-h-9.5 flex-1 items-center gap-3 rounded-lg px-3 py-2 text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2078CF]"
           >
-            <DashIcon className={`h-4 w-4 shrink-0 transition-colors duration-150 ${dashActive ? "text-blue-400" : "text-slate-400"}`} />
+            <DashIcon
+              className={`h-4 w-4 shrink-0 transition-colors duration-200 ${
+                dashActive ? "text-[#F4F7FF]" : "text-[#2078CF]"
+              }`}
+            />
             <span className="truncate">{dashboardItem.label}</span>
           </Link>
           <button
@@ -64,7 +70,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             aria-expanded={!hideAll}
             onClick={() => setHideAll((v) => !v)}
             title={hideAll ? "Expand all modules" : "Collapse all modules"}
-            className="ui-pressable mr-1 rounded p-1.5 text-slate-400 transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            className="ui-pressable mr-1 rounded p-1.5 text-[#9EB2DB] transition-colors hover:text-[#F4F7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2078CF]"
           >
             <ChevronDown
               className={`h-3.5 w-3.5 transition-transform duration-200 ease-out ${
@@ -76,7 +82,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
         {/* Section Divider */}
         <div className="pt-3 pb-1">
-          <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <p className="px-3 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9EB2DB]">
             Operational Modules
           </p>
         </div>
@@ -95,14 +101,18 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={() =>
                   setOpenGroups((s) => ({ ...s, [group.label]: !(s[group.label] ?? true) }))
                 }
-                className={`ui-pressable flex min-h-8.5 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold tracking-wide transition-all duration-150 hover:bg-[#121826] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
-                  groupActive ? "text-white" : "text-slate-300"
+                className={`ui-pressable flex min-h-8.5 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold tracking-wide transition-all duration-200 ease-out hover:bg-[#011F65]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2078CF] ${
+                  groupActive ? "text-[#F4F7FF]" : "text-[#9EB2DB] hover:text-[#F4F7FF]"
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 transition-colors duration-150 ${groupActive ? "text-blue-400" : "text-slate-400"}`} />
+                <Icon
+                  className={`h-4 w-4 shrink-0 transition-colors duration-200 ${
+                    groupActive ? "text-[#2078CF]" : "text-[#9EB2DB]"
+                  }`}
+                />
                 <span className="flex-1 truncate">{group.label}</span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-200 ease-out ${
+                  className={`h-3.5 w-3.5 shrink-0 text-[#9EB2DB] transition-transform duration-200 ease-out ${
                     isOpen ? "" : "-rotate-90"
                   }`}
                 />
@@ -110,7 +120,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
               {/* Animated Accordion Panel */}
               <div className={`ui-accordion-grid ${isOpen ? "open" : ""}`}>
-                <div className="ui-accordion-inner ml-3.5 space-y-0.5 border-l border-slate-800 pl-2.5 pt-0.5">
+                <div className="ui-accordion-inner ml-3.5 space-y-0.5 border-l border-[#011F65] pl-2.5 pt-0.5">
                   {group.children.map((child) => {
                     const active = pathname === child.href;
                     return (
@@ -118,10 +128,10 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                         key={child.href}
                         href={child.href}
                         onClick={onNavigate}
-                        className={`ui-pressable relative flex min-h-8 items-center gap-2 rounded-md py-1.5 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                        className={`ui-pressable relative flex min-h-8 items-center gap-2 rounded-md py-1.5 text-xs font-medium transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2078CF] ${
                           active
-                            ? "bg-[#162136] text-blue-200 font-semibold border-l-2 border-blue-500 pl-2.5 shadow-xs"
-                            : "text-slate-300 hover:bg-[#121826] hover:text-white border-l-2 border-transparent pl-2.5"
+                            ? "border-l-2 border-[#2078CF] bg-[#0E4EB2]/40 pl-2.5 font-semibold text-[#F4F7FF]"
+                            : "border-l-2 border-transparent pl-2.5 text-[#9EB2DB] hover:bg-[#011F65]/50 hover:text-[#F4F7FF]"
                         }`}
                       >
                         <span className="truncate">{child.label}</span>
@@ -136,14 +146,14 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       {/* Footer Info & Build Tag */}
-      <div className="border-t border-slate-800/80 p-3">
+      <div className="border-t border-[#011F65] p-3">
         <Link
           href="/info"
           onClick={onNavigate}
-          className="ui-pressable flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs text-slate-400 hover:bg-[#121826] hover:text-slate-200"
+          className="ui-pressable flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs text-[#9EB2DB] transition-colors duration-200 hover:bg-[#011F65]/60 hover:text-[#F4F7FF]"
         >
           <span>System Information</span>
-          <span className="font-mono text-[10px] text-slate-400">v0.1.0</span>
+          <span className="font-mono text-[10px] text-[#2078CF] tabular-nums">v0.1.0</span>
         </Link>
       </div>
     </nav>

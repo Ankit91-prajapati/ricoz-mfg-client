@@ -150,7 +150,7 @@ export default function WorkOrderForm({ initial, products, plans, submitLabel, o
           <option value="">No plan</option>
           {plans.map((p) => (
             <option key={p._id} value={p._id}>
-              {p.planNumber}{p.product ? ` — ${p.product.name}` : ""}
+              {p.planNumber}{p.product ? ` â€” ${p.product.name}` : ""}
             </option>
           ))}
         </Select>
@@ -180,7 +180,7 @@ export default function WorkOrderForm({ initial, products, plans, submitLabel, o
         </Select>
       </div>
 
-      <div className="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#011F65] pt-5 sm:flex-row sm:justify-end">
         <Button type="button" variant="outline" className="sm:w-auto sm:px-6" onClick={onCancel} disabled={submitting}>
           Cancel
         </Button>

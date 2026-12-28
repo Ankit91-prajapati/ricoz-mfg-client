@@ -68,12 +68,12 @@ export default function MachinesPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-400 bg-blue-950/60 border border-blue-800/50 px-2 py-0.5 rounded">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2078CF] bg-[#020C47] border border-[#011F65] px-2 py-0.5 rounded">
               PLANT ASSETS // FLEET DIRECTORY
             </span>
-            <span className="text-slate-600 font-mono">•</span>
-            <span className="font-mono text-xs text-slate-300 font-semibold">
-              {loading ? "Loading…" : `${filtered.length} of ${machines.length} machines operational`}
+            <span className="text-slate-600 font-mono">â€¢</span>
+            <span className="font-mono text-xs text-[#9EB2DB] font-semibold">
+              {loading ? "Loadingâ€¦" : `${filtered.length} of ${machines.length} machines operational`}
             </span>
           </div>
           <h1 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
@@ -87,13 +87,13 @@ export default function MachinesPage() {
             disabled={loading}
             aria-label="Refresh machines"
             title="Refresh machines"
-            className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-2.5 text-slate-200 transition hover:bg-slate-800 hover:text-white disabled:opacity-50"
+            className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-2.5 text-slate-200 transition hover:bg-[#011F65]/60 hover:text-white disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           </button>
           <button
             onClick={() => setAdding(true)}
-            className="ui-pressable inline-flex min-h-9.5 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-500 transition"
+            className="ui-pressable inline-flex min-h-9.5 items-center justify-center gap-2 rounded-lg bg-[#0E4EB2] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#2078CF] transition"
           >
             <Plus className="h-4 w-4" /> Add Machine
           </button>
@@ -101,17 +101,17 @@ export default function MachinesPage() {
       </div>
 
       {/* Unified Fleet Console: Status Pills + Search + Table */}
-      <div className="border border-slate-800/90 bg-[#0b101c] rounded-xl overflow-hidden shadow-xl">
+      <div className="border border-[#011F65] bg-[#020C47] rounded-xl overflow-hidden shadow-xl">
         {/* Integrated Command Strip */}
-        <div className="p-4 border-b border-slate-800/80 bg-[#080d17] flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-slate-800 bg-[#06090f]">
+        <div className="p-4 border-b border-[#011F65] bg-[#000521] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-[#011F65] bg-[#000521]">
             <button
               type="button"
               onClick={() => setStatusFilter("")}
               className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold font-mono transition ${
                 statusFilter === ""
-                  ? "bg-blue-600 text-white shadow-xs"
-                  : "text-slate-300 hover:bg-[#121826] hover:text-white"
+                  ? "bg-[#0E4EB2] text-white shadow-xs"
+                  : "text-[#9EB2DB] hover:bg-[#020C47] hover:text-white"
               }`}
             >
               <span>ALL FLEET</span>
@@ -131,13 +131,13 @@ export default function MachinesPage() {
                   className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition ${
                     active
                       ? "bg-[#162238] border border-blue-500/60 text-blue-200"
-                      : "text-slate-300 hover:bg-[#121826] hover:text-white border border-transparent"
+                      : "text-[#9EB2DB] hover:bg-[#020C47] hover:text-white border border-transparent"
                   }`}
                 >
                   <span className={`h-2 w-2 rounded-full ${s.dot}`} />
                   <span>{s.label}</span>
                   <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded tabular-nums ${
-                    active ? "bg-blue-900/60 text-blue-200" : "bg-slate-800/80 text-slate-400"
+                    active ? "bg-blue-900/60 text-blue-200" : "bg-slate-800/80 text-[#9EB2DB]"
                   }`}>
                     {count}
                   </span>
@@ -151,7 +151,7 @@ export default function MachinesPage() {
               label=""
               aria-label="Search machines"
               icon={Search}
-              placeholder="Search by equipment, station, or bay…"
+              placeholder="Search by equipment, station, or bayâ€¦"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -160,19 +160,19 @@ export default function MachinesPage() {
 
         {/* Fleet Table */}
         {loading ? (
-          <div className="flex flex-col items-center justify-center p-16 text-slate-300">
-            <Spinner className="h-7 w-7 text-blue-400" />
-            <p className="mt-3 text-xs font-semibold">Querying plant machinery…</p>
+          <div className="flex flex-col items-center justify-center p-16 text-[#9EB2DB]">
+            <Spinner className="h-7 w-7 text-[#2078CF]" />
+            <p className="mt-3 text-xs font-semibold">Querying plant machineryâ€¦</p>
           </div>
         ) : error ? (
           <div className="p-12 text-center text-rose-400">{error}</div>
         ) : filtered.length === 0 ? (
-          <div className="p-16 text-center text-slate-400">No plant equipment found.</div>
+          <div className="p-16 text-center text-[#9EB2DB]">No plant equipment found.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-800/80 bg-[#080d17] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-[#011F65] bg-[#000521] text-[11px] font-bold uppercase tracking-wider text-[#9EB2DB]">
                   <th className="py-3 px-5">Equipment ID</th>
                   <th className="py-3 px-5">Machine Name</th>
                   <th className="py-3 px-5">Workstation Location</th>
@@ -180,22 +180,22 @@ export default function MachinesPage() {
                   <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 font-mono">
+              <tbody className="divide-y divide-[#011F65]/60 font-mono">
                 {filtered.map((m) => (
-                  <tr key={m._id} className="hover:bg-slate-800/30 transition-colors">
+                  <tr key={m._id} className="hover:bg-[#011F65]/40 transition-colors">
                     <td className="py-3.5 px-5 font-bold text-white">
                       {m.code}
                     </td>
                     <td className="py-3.5 px-5 font-sans font-semibold text-slate-100">
                       <Link
                         href={`/machines/details?id=${m._id}`}
-                        className="hover:text-blue-400 transition"
+                        className="hover:text-[#2078CF] transition"
                       >
                         {m.name}
                       </Link>
                     </td>
-                    <td className="py-3.5 px-5 font-sans text-slate-300">
-                      {m.location || "—"}
+                    <td className="py-3.5 px-5 font-sans text-[#9EB2DB]">
+                      {m.location || "â€”"}
                     </td>
                     <td className="py-3.5 px-5 font-sans">
                       <MachineStatusBadge status={m.status} />
@@ -204,13 +204,13 @@ export default function MachinesPage() {
                       <div className="flex justify-end gap-2">
                         <Link
                           href={`/machines/details?id=${m._id}`}
-                          className="rounded-lg border border-slate-700 bg-[#121826] px-2.5 py-1 text-xs font-semibold text-blue-400 hover:text-white transition"
+                          className="rounded-lg border border-[#011F65] bg-[#020C47] px-2.5 py-1 text-xs font-semibold text-[#2078CF] hover:text-white transition"
                         >
                           Telemetry
                         </Link>
                         <button
                           onClick={() => setEditing(m)}
-                          className="rounded-lg border border-slate-700 bg-[#121826] px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white transition"
+                          className="rounded-lg border border-[#011F65] bg-[#020C47] px-2.5 py-1 text-xs font-semibold text-[#9EB2DB] hover:text-white transition"
                         >
                           Edit
                         </button>

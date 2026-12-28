@@ -4,17 +4,21 @@ import AdminLoginForm from "@/components/admin/AdminLoginForm";
 
 export default function AdminLoginPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#06090f] px-4 py-8 sm:py-12">
-      <div className="pointer-events-none fixed inset-0 flex items-center justify-center opacity-30">
-        <div className="h-96 w-96 sm:h-120 sm:w-120 rounded-full bg-purple-600/10 blur-[120px]" />
-      </div>
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#000521] px-4 py-8 sm:py-12">
+      {/* Subtle hairline vertical structural grid lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 ricoz-grid-lines"
+      />
 
       <div className="relative z-10 mb-6 text-center">
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-500/30 bg-purple-600/15 text-purple-400">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#011F65] bg-[#020C47] text-[#2078CF]">
           <ShieldAlert className="h-6 w-6" />
         </div>
-        <h1 className="mt-3 text-2xl font-black tracking-tight text-white">Admin Console</h1>
-        <p className="mt-1 text-xs text-slate-400">
+        <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#F4F7FF]">
+          Admin Console
+        </h1>
+        <p className="mt-1 text-xs text-[#9EB2DB]">
           Private central command for user governance & plant master telemetry.
         </p>
       </div>
@@ -28,14 +32,14 @@ export default function AdminLoginPage() {
           <>
             <Link
               href="/admin/preview"
-              className="text-xs font-semibold text-amber-400 hover:text-amber-300 transition"
+              className="text-xs font-semibold text-[#2078CF] hover:text-[#F4F7FF] transition-colors"
             >
               Explore UI Design Preview →
             </Link>
-            <span className="text-slate-700 hidden sm:inline">•</span>
+            <span className="text-[#011F65] hidden sm:inline">•</span>
           </>
         )}
-        <Link href="/" className="text-xs text-slate-400 hover:text-slate-200 transition">
+        <Link href="/" className="text-xs text-[#9EB2DB] hover:text-[#F4F7FF] transition-colors">
           ← Return to Ricoz
         </Link>
       </div>

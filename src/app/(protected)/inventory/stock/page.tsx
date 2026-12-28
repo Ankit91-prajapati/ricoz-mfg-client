@@ -95,7 +95,7 @@ export default function StockPage() {
     }
   }
 
-  const productLabel = (i: InventoryItem) => (i.product ? `${i.product.code} — ${i.product.name}` : "Deleted product");
+  const productLabel = (i: InventoryItem) => (i.product ? `${i.product.code} â€” ${i.product.name}` : "Deleted product");
 
   return (
     <div className="ui-page-enter mx-auto max-w-7xl space-y-5">
@@ -103,12 +103,12 @@ export default function StockPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-400 bg-blue-950/60 border border-blue-800/50 px-2 py-0.5 rounded">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2078CF] bg-[#020C47] border border-[#011F65] px-2 py-0.5 rounded">
               SUPPLY // WAREHOUSE INVENTORY
             </span>
-            <span className="text-slate-600 font-mono">•</span>
-            <span className="font-mono text-xs text-slate-300 font-semibold">
-              {stock.loading ? "Loading…" : `${filtered.length} of ${stock.items.length} materials tracked`}
+            <span className="text-slate-600 font-mono">â€¢</span>
+            <span className="font-mono text-xs text-[#9EB2DB] font-semibold">
+              {stock.loading ? "Loadingâ€¦" : `${filtered.length} of ${stock.items.length} materials tracked`}
             </span>
           </div>
           <h1 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
@@ -122,14 +122,14 @@ export default function StockPage() {
             disabled={stock.loading}
             aria-label="Refresh stock"
             title="Refresh stock"
-            className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-2.5 text-slate-200 transition hover:bg-slate-800 hover:text-white disabled:opacity-50"
+            className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-2.5 text-slate-200 transition hover:bg-[#011F65]/60 hover:text-white disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${stock.loading ? "animate-spin" : ""}`} />
           </button>
           <button
             onClick={() => setModal("new")}
             disabled={!ready}
-            className="ui-pressable inline-flex min-h-9.5 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-500 transition disabled:opacity-60"
+            className="ui-pressable inline-flex min-h-9.5 items-center justify-center gap-2 rounded-lg bg-[#0E4EB2] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#2078CF] transition disabled:opacity-60"
           >
             <Plus className="h-4 w-4" /> Add Stock Item
           </button>
@@ -137,9 +137,9 @@ export default function StockPage() {
       </div>
 
       {/* Unified Inventory Console */}
-      <div className="border border-slate-800/90 bg-[#0b101c] rounded-xl overflow-hidden shadow-xl">
+      <div className="border border-[#011F65] bg-[#020C47] rounded-xl overflow-hidden shadow-xl">
         {/* Integrated Command Strip */}
-        <div className="p-4 border-b border-slate-800/80 bg-[#080d17] flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="p-4 border-b border-[#011F65] bg-[#000521] flex flex-col md:flex-row md:items-center justify-between gap-3">
           <StatusFilterCards options={STOCK_LEVELS} counts={counts} active={levelFilter} onChange={setLevelFilter} />
 
           <div className="w-full md:w-80">
@@ -147,7 +147,7 @@ export default function StockPage() {
               label=""
               aria-label="Search stock"
               icon={Search}
-              placeholder="Search by part name or SKU code…"
+              placeholder="Search by part name or SKU codeâ€¦"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -156,19 +156,19 @@ export default function StockPage() {
 
         {/* Data Table */}
         {stock.loading ? (
-          <div className="flex flex-col items-center justify-center p-16 text-slate-300">
-            <Spinner className="h-7 w-7 text-blue-400" />
-            <p className="mt-3 text-xs font-semibold">Querying warehouse balances…</p>
+          <div className="flex flex-col items-center justify-center p-16 text-[#9EB2DB]">
+            <Spinner className="h-7 w-7 text-[#2078CF]" />
+            <p className="mt-3 text-xs font-semibold">Querying warehouse balancesâ€¦</p>
           </div>
         ) : stock.error ? (
           <div className="p-12 text-center text-rose-400">{stock.error}</div>
         ) : filtered.length === 0 ? (
-          <div className="p-16 text-center text-slate-400">No inventory balances match criteria.</div>
+          <div className="p-16 text-center text-[#9EB2DB]">No inventory balances match criteria.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-800/80 bg-[#080d17] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-[#011F65] bg-[#000521] text-[11px] font-bold uppercase tracking-wider text-[#9EB2DB]">
                   <th className="py-3 px-5">Material / SKU</th>
                   <th className="py-3 px-5 text-right">On Hand</th>
                   <th className="py-3 px-5 text-right">Reserved</th>
@@ -178,32 +178,32 @@ export default function StockPage() {
                   <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 font-mono">
+              <tbody className="divide-y divide-[#011F65]/60 font-mono">
                 {filtered.map((i) => {
                   const available = getAvailable(i);
                   const unit = i.product?.unit ?? "units";
                   return (
-                    <tr key={i._id} className="hover:bg-slate-800/30 transition-colors">
+                    <tr key={i._id} className="hover:bg-[#011F65]/40 transition-colors">
                       <td className="py-3.5 px-5 font-bold text-white font-sans">
                         {i.product ? (
                           <div>
                             <p className="font-semibold text-white">{i.product.name}</p>
-                            <p className="font-mono text-xs text-blue-400">{i.product.code}</p>
+                            <p className="font-mono text-xs text-[#2078CF]">{i.product.code}</p>
                           </div>
                         ) : (
-                          <span className="text-slate-400">Deleted product</span>
+                          <span className="text-[#9EB2DB]">Deleted product</span>
                         )}
                       </td>
                       <td className="py-3.5 px-5 text-right font-mono font-bold text-white">
-                        {fmt(i.quantity)} <span className="text-xs font-normal text-slate-300 font-sans">{unit}</span>
+                        {fmt(i.quantity)} <span className="text-xs font-normal text-[#9EB2DB] font-sans">{unit}</span>
                       </td>
-                      <td className="py-3.5 px-5 text-right font-mono text-slate-300">
+                      <td className="py-3.5 px-5 text-right font-mono text-[#9EB2DB]">
                         {fmt(i.reservedQuantity)}
                       </td>
                       <td className={`py-3.5 px-5 text-right font-mono font-bold ${available <= 0 ? "text-rose-400" : "text-emerald-400"}`}>
                         {fmt(available)}
                       </td>
-                      <td className="py-3.5 px-5 text-right font-mono text-slate-300">
+                      <td className="py-3.5 px-5 text-right font-mono text-[#9EB2DB]">
                         {fmt(i.reorderLevel)}
                       </td>
                       <td className="py-3.5 px-5 font-sans">
@@ -215,7 +215,7 @@ export default function StockPage() {
                             onClick={() => setModal(i)}
                             aria-label="Edit stock"
                             title="Edit stock"
-                            className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-1.5 text-slate-300 transition hover:border-slate-600 hover:text-white"
+                            className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-1.5 text-[#9EB2DB] transition hover:border-slate-600 hover:text-white"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>
@@ -223,7 +223,7 @@ export default function StockPage() {
                             onClick={() => setToDelete(i)}
                             aria-label="Delete stock record"
                             title="Delete stock record"
-                            className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-1.5 text-slate-300 transition hover:border-rose-600 hover:bg-rose-950/40 hover:text-rose-400"
+                            className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-1.5 text-[#9EB2DB] transition hover:border-rose-600 hover:bg-rose-950/40 hover:text-rose-400"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

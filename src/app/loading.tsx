@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <div className="fixed inset-0 bg-slate-950 flex items-center justify-center overflow-hidden">
+    <div className="fixed inset-0 bg-[#000521] flex items-center justify-center overflow-hidden">
       {/* Background Glow */}
       <div className="absolute w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl animate-pulse" />
       <div className="absolute w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-300" />
@@ -8,11 +8,11 @@ export default function Loading() {
       <div className="relative flex flex-col items-center">
         {/* Spinner */}
         <div className="relative">
-          <div className="w-24 h-24 border-4 border-slate-700 rounded-full"></div>
+          <div className="w-24 h-24 border-4 border-[#011F65] rounded-full"></div>
 
           <div className="absolute inset-0 w-24 h-24 border-4 border-transparent border-t-cyan-400 border-r-blue-500 rounded-full animate-spin"></div>
 
-          <div className="absolute inset-4 bg-slate-950 rounded-full"></div>
+          <div className="absolute inset-4 bg-[#000521] rounded-full"></div>
         </div>
 
         {/* Brand Name */}
@@ -21,7 +21,7 @@ export default function Loading() {
         </h1>
 
         {/* Loading Text */}
-        <p className="mt-3 text-slate-400 animate-pulse">
+        <p className="mt-3 text-[#9EB2DB] animate-pulse">
           Loading amazing experience...
         </p>
 

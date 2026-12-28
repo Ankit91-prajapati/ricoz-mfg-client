@@ -11,7 +11,7 @@ import Spinner from "@/components/ui/Spinner";
 import { adminService, type AuditLogPage } from "@/services/admin.service";
 
 const selectCls =
-  "h-9.5 rounded-lg border border-slate-700 bg-[#0d131f] px-3 font-mono text-xs text-slate-200 focus:border-purple-500 focus:outline-none";
+  "h-9.5 rounded-lg border border-[#011F65] bg-[#000521] px-3 font-mono text-xs text-slate-200 focus:border-purple-500 focus:outline-none";
 
 export default function AdminAuditLogsPage() {
   const [data, setData] = useState<AuditLogPage | null>(null);
@@ -58,14 +58,14 @@ export default function AdminAuditLogsPage() {
             size="sm"
             onClick={load}
             loading={loading}
-            className="border-slate-700 bg-[#0c111e] text-slate-200 hover:text-white"
+            className="border-[#011F65] bg-[#020C47] text-slate-200 hover:text-white"
           >
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Refresh
           </Button>
         }
       />
 
-      <div className="flex flex-col sm:flex-row gap-2.5 rounded-xl border border-slate-800 bg-[#0c111e] p-4">
+      <div className="flex flex-col sm:flex-row gap-2.5 rounded-xl border border-[#011F65] bg-[#020C47] p-4">
         <select
           value={action}
           onChange={(e) => {
@@ -98,8 +98,8 @@ export default function AdminAuditLogsPage() {
       </div>
 
       {loading && !data ? (
-        <div className="flex justify-center rounded-xl border border-slate-800 bg-[#0c111e] p-16">
-          <Spinner className="h-8 w-8 text-purple-400" />
+        <div className="flex justify-center rounded-xl border border-[#011F65] bg-[#020C47] p-16">
+          <Spinner className="h-8 w-8 text-[#2078CF]" />
         </div>
       ) : error ? (
         <AdminErrorState title="Audit Logs Unreachable" message={error} onRetry={load} />
@@ -110,9 +110,9 @@ export default function AdminAuditLogsPage() {
           description="No administrative events match the current filters. All persisted operations will stream here."
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0c111e]">
+        <div className="overflow-hidden rounded-xl border border-[#011F65] bg-[#020C47]">
           <div className="overflow-x-auto theme-scrollbar"><table className="w-full text-left text-xs min-w-[700px]">
-              <thead className="border-b border-slate-800 bg-[#080d17] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-[#011F65] bg-[#000521] text-[11px] font-semibold uppercase tracking-wider text-[#9EB2DB]">
                 <tr>
                   <th className="px-4 py-3 font-bold">Time</th>
                   <th className="px-4 py-3 font-bold">Actor</th>
@@ -122,23 +122,23 @@ export default function AdminAuditLogsPage() {
                   <th className="px-4 py-3 font-bold">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-[#011F65]">
                 {data.logs.map((l) => (
-                  <tr key={l._id} className="hover:bg-[#0e1424]">
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-300 text-[11px]">
+                  <tr key={l._id} className="hover:bg-[#020C47]">
+                    <td className="whitespace-nowrap px-4 py-3 text-[#9EB2DB] text-[11px]">
                       {l.timestamp ? new Date(l.timestamp).toLocaleString() : (l.createdAt ? new Date(l.createdAt).toLocaleString() : "-")}
                     </td>
                     <td className="px-4 py-3 font-semibold text-white">{l.actorEmail}</td>
                     <td className="px-4 py-3">
                       <AdminStatusBadge variant="admin">{l.action}</AdminStatusBadge>
                     </td>
-                    <td className="px-4 py-3 text-slate-300">{l.targetResource}</td>
+                    <td className="px-4 py-3 text-[#9EB2DB]">{l.targetResource}</td>
                     <td className="px-4 py-3">
                       <AdminStatusBadge variant={l.outcome === "SUCCESS" ? "success" : "danger"}>
                         {l.outcome}
                       </AdminStatusBadge>
                     </td>
-                    <td className="max-w-xs truncate px-4 py-3 text-[11px] text-slate-300">
+                    <td className="max-w-xs truncate px-4 py-3 text-[11px] text-[#9EB2DB]">
                       {typeof l.metadata === "string" ? l.metadata : (l.details || JSON.stringify(l.metadata || ""))}
                     </td>
                   </tr>
@@ -146,9 +146,9 @@ export default function AdminAuditLogsPage() {
               </tbody>
             </table>
           </div>
-          <div className="flex items-center justify-between border-t border-slate-800 bg-[#080d17] px-4 py-2.5">
-            <span className="font-mono text-[11px] text-slate-300 font-semibold">
-              {data.total} events · page {data.page} of {Math.max(1, data.pages)}
+          <div className="flex items-center justify-between border-t border-[#011F65] bg-[#000521] px-4 py-2.5">
+            <span className="font-mono text-[11px] text-[#9EB2DB] font-semibold">
+              {data.total} events Â· page {data.page} of {Math.max(1, data.pages)}
             </span>
             <div className="flex gap-1">
               <Button
@@ -157,7 +157,7 @@ export default function AdminAuditLogsPage() {
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
               >
-                <ChevronLeft className="h-4 w-4 text-slate-300" />
+                <ChevronLeft className="h-4 w-4 text-[#9EB2DB]" />
               </Button>
               <Button
                 variant="ghost"
@@ -165,7 +165,7 @@ export default function AdminAuditLogsPage() {
                 disabled={page >= data.pages}
                 onClick={() => setPage((p) => p + 1)}
               >
-                <ChevronRight className="h-4 w-4 text-slate-300" />
+                <ChevronRight className="h-4 w-4 text-[#9EB2DB]" />
               </Button>
             </div>
           </div>

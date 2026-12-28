@@ -109,7 +109,7 @@ export default function AdminOverviewPage() {
             size="sm"
             onClick={loadData}
             loading={loading}
-            className="border-slate-700 bg-[#0c111e] text-slate-200 hover:text-white"
+            className="border-[#011F65] bg-[#020C47] text-slate-200 hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh Telemetry
@@ -164,7 +164,7 @@ export default function AdminOverviewPage() {
           subtitle={
             health
               ? health.statusText || health.url
-              : "Checking service endpoint…"
+              : "Checking service endpointâ€¦"
           }
         />
       </div>
@@ -182,58 +182,58 @@ export default function AdminOverviewPage() {
       {/* Quick Action Dispatch & System Health */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Working Quick Shortcuts */}
-        <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
-          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-300">
+        <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#2078CF]">
             Administrative Shortcuts
           </h2>
-          <p className="mt-1 text-xs text-slate-300">
+          <p className="mt-1 text-xs text-[#9EB2DB]">
             Direct navigation to operational management modules.
           </p>
 
           <div className="mt-4 space-y-2">
             <Link
               href="/admin/users"
-              className="ui-pressable group flex items-center justify-between rounded-lg border border-slate-800 bg-[#080d17] p-3 text-xs text-slate-200 transition hover:border-slate-700 hover:bg-[#0e1424]"
+              className="ui-pressable group flex items-center justify-between rounded-lg border border-[#011F65] bg-[#000521] p-3 text-xs text-slate-200 transition hover:border-[#011F65] hover:bg-[#020C47]"
             >
               <div className="flex items-center gap-2.5">
-                <Users className="h-4 w-4 text-blue-400" />
+                <Users className="h-4 w-4 text-[#2078CF]" />
                 <span className="font-semibold">User Directory</span>
               </div>
-              <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#9EB2DB] transition-transform group-hover:translate-x-1" />
             </Link>
 
             <Link
               href="/admin/roles"
-              className="ui-pressable group flex items-center justify-between rounded-lg border border-slate-800 bg-[#080d17] p-3 text-xs text-slate-200 transition hover:border-slate-700 hover:bg-[#0e1424]"
+              className="ui-pressable group flex items-center justify-between rounded-lg border border-[#011F65] bg-[#000521] p-3 text-xs text-slate-200 transition hover:border-[#011F65] hover:bg-[#020C47]"
             >
               <div className="flex items-center gap-2.5">
-                <KeyRound className="h-4 w-4 text-purple-400" />
+                <KeyRound className="h-4 w-4 text-[#2078CF]" />
                 <span className="font-semibold">Roles &amp; Permissions Matrix</span>
               </div>
-              <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#9EB2DB] transition-transform group-hover:translate-x-1" />
             </Link>
 
             <Link
               href="/admin/master-data"
-              className="ui-pressable group flex items-center justify-between rounded-lg border border-slate-800 bg-[#080d17] p-3 text-xs text-slate-200 transition hover:border-slate-700 hover:bg-[#0e1424]"
+              className="ui-pressable group flex items-center justify-between rounded-lg border border-[#011F65] bg-[#000521] p-3 text-xs text-slate-200 transition hover:border-[#011F65] hover:bg-[#020C47]"
             >
               <div className="flex items-center gap-2.5">
                 <Database className="h-4 w-4 text-emerald-400" />
                 <span className="font-semibold">Master Data Registry</span>
               </div>
-              <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#9EB2DB] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
 
         {/* Live System Connectivity Card */}
-        <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm lg:col-span-2">
+        <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm lg:col-span-2">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-300">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#2078CF]">
                 Service Connectivity Diagnostics
               </h2>
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-1 text-xs text-[#9EB2DB]">
                 Live verification of environment endpoints and authentication services.
               </p>
             </div>
@@ -242,14 +242,14 @@ export default function AdminOverviewPage() {
               size="sm"
               onClick={checkHealth}
               loading={checkingHealth}
-              className="border-slate-700 bg-[#080d17] text-xs font-semibold text-slate-200"
+              className="border-[#011F65] bg-[#000521] text-xs font-semibold text-slate-200"
             >
               Test Ping
             </Button>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-slate-800 bg-[#080d17] p-3.5">
+            <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-200">Ricoz Express REST API</span>
                 {health?.online ? (
@@ -262,25 +262,25 @@ export default function AdminOverviewPage() {
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 font-mono text-[11px] text-slate-300 font-semibold truncate">
+              <p className="mt-1.5 font-mono text-[11px] text-[#9EB2DB] font-semibold truncate">
                 {health?.url || "http://localhost:5000"}
               </p>
-              <p className="mt-1 text-[11px] text-slate-300">
+              <p className="mt-1 text-[11px] text-[#9EB2DB]">
                 Status: {health?.statusText || "Pending check"}
               </p>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-[#080d17] p-3.5">
+            <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-200">Admin Session Gate</span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-purple-300">
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#2078CF]">
                   <CheckCircle2 className="h-3.5 w-3.5" /> CLERK + ROLE
                 </span>
               </div>
-              <p className="mt-1.5 font-mono text-[11px] text-slate-300 font-semibold">
+              <p className="mt-1.5 font-mono text-[11px] text-[#9EB2DB] font-semibold">
                 Auth: Clerk session + server role check
               </p>
-              <p className="mt-1 text-[11px] text-slate-300">
+              <p className="mt-1 text-[11px] text-[#9EB2DB]">
                 Role: admin required on /admin/*
               </p>
             </div>
@@ -289,21 +289,21 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Live Administrative Activity Ledger */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-300">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#2078CF]">
               Administrative Activity Ledger
             </h2>
-            <p className="mt-1 text-xs text-slate-300">
+            <p className="mt-1 text-xs text-[#9EB2DB]">
               Live audit trail of configuration updates and privilege changes recorded on the backend.
             </p>
           </div>
           <Link
             href="/admin/audit-logs"
-            className="text-xs font-bold text-purple-300 hover:text-white transition"
+            className="text-xs font-bold text-[#2078CF] hover:text-white transition"
           >
-            Inspect Full Trail →
+            Inspect Full Trail â†’
           </Link>
         </div>
 
@@ -315,8 +315,8 @@ export default function AdminOverviewPage() {
               description="Audit logging pipeline is active. Administrative modifications like role changes will stream here."
             />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-slate-800 bg-[#080d17]"><div className="overflow-x-auto theme-scrollbar"><table className="w-full text-left text-xs min-w-[560px]">
-                <thead className="border-b border-slate-800 bg-[#060a12] text-slate-400 uppercase text-[10px] font-semibold tracking-wider">
+            <div className="overflow-hidden rounded-lg border border-[#011F65] bg-[#000521]"><div className="overflow-x-auto theme-scrollbar"><table className="w-full text-left text-xs min-w-[560px]">
+                <thead className="border-b border-[#011F65] bg-[#060a12] text-[#9EB2DB] uppercase text-[10px] font-semibold tracking-wider">
                   <tr>
                     <th className="px-3.5 py-2.5">Time</th>
                     <th className="px-3.5 py-2.5">Actor</th>
@@ -325,19 +325,19 @@ export default function AdminOverviewPage() {
                     <th className="px-3.5 py-2.5">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/80">
+                <tbody className="divide-y divide-[#011F65]">
                   {recentLogs.map((log) => (
-                    <tr key={log._id} className="hover:bg-[#0c111e]">
-                      <td className="px-3.5 py-2.5 text-slate-300 text-[11px] whitespace-nowrap">
+                    <tr key={log._id} className="hover:bg-[#020C47]">
+                      <td className="px-3.5 py-2.5 text-[#9EB2DB] text-[11px] whitespace-nowrap">
                         {log.timestamp || log.createdAt
                           ? new Date((log.timestamp || log.createdAt) as string).toLocaleTimeString()
-                          : "—"}
+                          : "â€”"}
                       </td>
                       <td className="px-3.5 py-2.5 text-white font-semibold truncate max-w-[140px]">
                         {log.actorEmail}
                       </td>
                       <td className="px-3.5 py-2.5">
-                        <span className="rounded border border-purple-500/30 bg-purple-500/10 px-1.5 py-0.5 text-[10px] font-bold text-purple-200">
+                        <span className="rounded border border-[#011F65] bg-[#020C47] px-1.5 py-0.5 text-[10px] font-bold text-[#F4F7FF]">
                           {log.action}
                         </span>
                       </td>
@@ -346,8 +346,8 @@ export default function AdminOverviewPage() {
                           {log.outcome}
                         </span>
                       </td>
-                      <td className="px-3.5 py-2.5 text-slate-300 truncate max-w-[240px]">
-                        {typeof log.metadata === "string" ? log.metadata : (log.details || JSON.stringify(log.metadata || "") || "—")}
+                      <td className="px-3.5 py-2.5 text-[#9EB2DB] truncate max-w-[240px]">
+                        {typeof log.metadata === "string" ? log.metadata : (log.details || JSON.stringify(log.metadata || "") || "â€”")}
                       </td>
                     </tr>
                   ))}

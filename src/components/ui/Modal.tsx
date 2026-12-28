@@ -119,7 +119,7 @@ export default function Modal({ open, title, onClose, children, wide = false }: 
     >
       {/* Full-viewport backdrop dimming sidebar and top header */}
       <div
-        className={`ui-dialog-backdrop fixed inset-0 bg-black/80 backdrop-blur-xs ${
+        className={`ui-dialog-backdrop fixed inset-0 bg-[#000521]/80 backdrop-blur-xs ${
           open ? "ui-dialog-backdrop-enter" : "ui-dialog-backdrop-exit"
         }`}
         onClick={onClose}
@@ -133,11 +133,11 @@ export default function Modal({ open, title, onClose, children, wide = false }: 
             open ? "ui-dialog-panel-enter" : "ui-dialog-panel-exit"
           } relative my-auto flex flex-col w-full ${
             wide ? "max-w-2xl" : "max-w-lg"
-          } max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] rounded-xl border border-slate-700/80 bg-[#0c111e] shadow-2xl shadow-black/80 text-left overflow-hidden`}
+          } max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] rounded-xl border border-[#011F65] bg-[#020C47] shadow-2xl shadow-[#000521]/90 text-left overflow-hidden`}
         >
           {/* Header - Fixed & sticky, permanently visible with Title and Close button */}
-          <div className="shrink-0 flex items-center justify-between border-b border-slate-800/80 px-4 sm:px-6 py-3.5 sm:py-4 bg-[#090d16]">
-            <h2 id={titleId} className="text-base font-semibold text-white tracking-tight">
+          <div className="shrink-0 flex items-center justify-between border-b border-[#011F65] px-4 sm:px-6 py-3.5 sm:py-4 bg-[#000521]">
+            <h2 id={titleId} className="font-display text-base font-semibold text-[#F4F7FF] tracking-tight">
               {open ? title : renderedTitle}
             </h2>
             <button
@@ -145,7 +145,7 @@ export default function Modal({ open, title, onClose, children, wide = false }: 
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="ui-pressable rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="ui-pressable rounded-lg p-1.5 text-[#9EB2DB] transition hover:bg-[#011F65] hover:text-[#F4F7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2078CF]"
             >
               <X className="h-5 w-5" />
             </button>

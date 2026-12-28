@@ -41,7 +41,7 @@ const ACTIONS: Partial<Record<OperationStatus, { label: string; to: OperationSta
 };
 
 const fmtTime = (iso?: string | null) =>
-  iso ? new Date(iso).toLocaleString(undefined, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+  iso ? new Date(iso).toLocaleString(undefined, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "â€”";
 
 export default function OperationExecutionPage() {
   const { user } = useAuth();
@@ -98,7 +98,7 @@ export default function OperationExecutionPage() {
     setBusyId(op._id);
     try {
       await operationService.update(op._id, withTimestamps({ status: to }, op));
-      toast.success(`${op.operationName} → ${findMeta(OPERATION_STATUSES, to).label}`);
+      toast.success(`${op.operationName} â†’ ${findMeta(OPERATION_STATUSES, to).label}`);
       operations.reload();
     } catch (err) {
       toast.error(getErrorMessage(err, "Could not change status."));
@@ -113,18 +113,18 @@ export default function OperationExecutionPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-400 bg-blue-950/60 border border-blue-800/50 px-2 py-0.5 rounded">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2078CF] bg-[#020C47] border border-[#011F65] px-2 py-0.5 rounded">
               SHOP FLOOR // STATION DISPATCH
             </span>
-            <span className="text-slate-600 font-mono">•</span>
-            <span className="font-mono text-xs text-slate-300 font-semibold">
-              {operations.loading ? "Loading…" : `${filtered.length} of ${operations.items.length} operations active`}
+            <span className="text-slate-600 font-mono">â€¢</span>
+            <span className="font-mono text-xs text-[#9EB2DB] font-semibold">
+              {operations.loading ? "Loadingâ€¦" : `${filtered.length} of ${operations.items.length} operations active`}
             </span>
           </div>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Workstation Operations
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[#9EB2DB]">
             Real-time step dispatch, cycle time telemetry, and operator tracking across CNC & assembly stations.
           </p>
         </div>
@@ -135,14 +135,14 @@ export default function OperationExecutionPage() {
             disabled={operations.loading}
             aria-label="Refresh operations"
             title="Refresh operations"
-            className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-2.5 text-slate-200 transition hover:bg-slate-800 hover:text-white disabled:opacity-50"
+            className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-2.5 text-slate-200 transition hover:bg-[#011F65]/60 hover:text-white disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${operations.loading ? "animate-spin" : ""}`} />
           </button>
           <button
             onClick={() => setModal("new")}
             disabled={!ready}
-            className="ui-pressable inline-flex min-h-9.5 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-500 transition disabled:opacity-60"
+            className="ui-pressable inline-flex min-h-9.5 items-center justify-center gap-2 rounded-lg bg-[#0E4EB2] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#2078CF] transition disabled:opacity-60"
           >
             <Plus className="h-4 w-4" /> New Operation
           </button>
@@ -150,9 +150,9 @@ export default function OperationExecutionPage() {
       </div>
 
       {/* Unified Operations Console */}
-      <div className="border border-slate-800/90 bg-[#0b101c] rounded-xl overflow-hidden shadow-xl">
+      <div className="border border-[#011F65] bg-[#020C47] rounded-xl overflow-hidden shadow-xl">
         {/* Integrated Command Strip: Filter pills + Search + Machine Select */}
-        <div className="p-4 border-b border-slate-800/80 bg-[#080d17] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="p-4 border-b border-[#011F65] bg-[#000521] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <StatusFilterCards options={OPERATION_STATUSES} counts={counts} active={statusFilter} onChange={setStatusFilter} />
 
           <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
@@ -161,7 +161,7 @@ export default function OperationExecutionPage() {
                 label=""
                 aria-label="Search operations"
                 icon={Search}
-                placeholder="Search operation, order, machine…"
+                placeholder="Search operation, order, machineâ€¦"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -175,7 +175,7 @@ export default function OperationExecutionPage() {
                 <option value="">All Machines / Stations</option>
                 {machines.items.map((m) => (
                   <option key={m._id} value={m._id}>
-                    {m.code} — {m.name}
+                    {m.code} â€” {m.name}
                   </option>
                 ))}
               </Select>
@@ -185,19 +185,19 @@ export default function OperationExecutionPage() {
 
         {/* Data Table */}
         {operations.loading ? (
-          <div className="flex flex-col items-center justify-center p-16 text-slate-300">
-            <Spinner className="h-7 w-7 text-blue-400" />
-            <p className="mt-3 text-xs font-semibold">Querying workstation routing…</p>
+          <div className="flex flex-col items-center justify-center p-16 text-[#9EB2DB]">
+            <Spinner className="h-7 w-7 text-[#2078CF]" />
+            <p className="mt-3 text-xs font-semibold">Querying workstation routingâ€¦</p>
           </div>
         ) : operations.error ? (
           <div className="p-12 text-center text-rose-400">{operations.error}</div>
         ) : filtered.length === 0 ? (
-          <div className="p-16 text-center text-slate-400">No workstation operations matching query.</div>
+          <div className="p-16 text-center text-[#9EB2DB]">No workstation operations matching query.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-800/80 bg-[#080d17] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-[#011F65] bg-[#000521] text-[11px] font-bold uppercase tracking-wider text-[#9EB2DB]">
                   <th className="py-3 px-5">Workstation Operation</th>
                   <th className="py-3 px-5">Work Order Reference</th>
                   <th className="py-3 px-5">Assigned Machine / Cell</th>
@@ -208,32 +208,32 @@ export default function OperationExecutionPage() {
                   <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 font-mono">
+              <tbody className="divide-y divide-[#011F65]/60 font-mono">
                 {filtered.map((op) => {
                   const actions = ACTIONS[op.status] ?? [];
                   const isBusy = busyId === op._id;
                   const pct = op.plannedQuantity > 0 ? Math.min(100, Math.round((op.goodQuantity / op.plannedQuantity) * 100)) : 0;
 
                   return (
-                    <tr key={op._id} className="hover:bg-slate-800/30 transition-colors">
+                    <tr key={op._id} className="hover:bg-[#011F65]/40 transition-colors">
                       <td className="py-3.5 px-5 font-bold text-white">
                         {op.operationName}
                       </td>
-                      <td className="py-3.5 px-5 font-mono text-slate-300">
-                        {op.workOrder?.workOrderNumber ?? "—"}
+                      <td className="py-3.5 px-5 font-mono text-[#9EB2DB]">
+                        {op.workOrder?.workOrderNumber ?? "â€”"}
                       </td>
                       <td className="py-3.5 px-5 font-sans font-semibold text-slate-100">
                         {op.machine ? (
                           <div>
                             <p className="font-semibold text-white">{op.machine.name}</p>
-                            <p className="font-mono text-xs text-blue-400">{op.machine.code}</p>
+                            <p className="font-mono text-xs text-[#2078CF]">{op.machine.code}</p>
                           </div>
                         ) : (
-                          <span className="text-slate-400 font-normal">Manual / Unassigned</span>
+                          <span className="text-[#9EB2DB] font-normal">Manual / Unassigned</span>
                         )}
                       </td>
-                      <td className="py-3.5 px-5 font-sans text-slate-300">
-                        {op.operator ? userName(op.operator) : "—"}
+                      <td className="py-3.5 px-5 font-sans text-[#9EB2DB]">
+                        {op.operator ? userName(op.operator) : "â€”"}
                       </td>
                       <td className="py-3.5 px-5 font-sans">
                         <div className="flex items-center gap-2">
@@ -248,7 +248,7 @@ export default function OperationExecutionPage() {
                       <td className="py-3.5 px-5 font-sans">
                         <Badge meta={findMeta(OPERATION_STATUSES, op.status)} />
                       </td>
-                      <td className="py-3.5 px-5 font-sans text-slate-400">
+                      <td className="py-3.5 px-5 font-sans text-[#9EB2DB]">
                         {fmtTime(op.startedAt)}
                       </td>
                       <td className="py-3.5 px-5 text-right font-sans">
@@ -260,7 +260,7 @@ export default function OperationExecutionPage() {
                                 key={act.to}
                                 onClick={() => changeStatus(op, act.to)}
                                 disabled={isBusy}
-                                className="inline-flex items-center gap-1 rounded border border-blue-500/40 bg-blue-600/20 px-2 py-1 text-xs font-bold text-blue-300 hover:bg-blue-600 hover:text-white transition disabled:opacity-50"
+                                className="inline-flex items-center gap-1 rounded border border-blue-500/40 bg-[#0E4EB2]/20 px-2 py-1 text-xs font-bold text-blue-300 hover:bg-[#0E4EB2] hover:text-white transition disabled:opacity-50"
                               >
                                 {isBusy ? <Spinner className="h-3 w-3" /> : <Icon className="h-3 w-3" />}
                                 {act.label}
@@ -271,7 +271,7 @@ export default function OperationExecutionPage() {
                             onClick={() => setModal(op)}
                             aria-label="Edit operation"
                             title="Edit operation"
-                            className="ui-pressable rounded-lg border border-slate-700 bg-[#121826] p-1.5 text-slate-300 transition hover:border-slate-600 hover:text-white"
+                            className="ui-pressable rounded-lg border border-[#011F65] bg-[#020C47] p-1.5 text-[#9EB2DB] transition hover:border-slate-600 hover:text-white"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>

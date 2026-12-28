@@ -77,7 +77,7 @@ export default function AdminPreviewMasterDataPage() {
             variant="outline"
             size="sm"
             onClick={() => toast.success("Refreshed master data registries")}
-            className="border-slate-800 bg-[#0c111e] text-slate-300 hover:text-white"
+            className="border-[#011F65] bg-[#020C47] text-[#9EB2DB] hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh Registries
@@ -111,12 +111,12 @@ export default function AdminPreviewMasterDataPage() {
             return (
               <div
                 key={r.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#0c111e] p-5 shadow-sm transition hover:border-slate-700"
+                className="flex flex-col justify-between rounded-xl border border-[#011F65] bg-[#020C47] p-5 shadow-sm transition hover:border-[#011F65]"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-[#121826] text-amber-400">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#011F65] bg-[#020C47] text-amber-400">
                         <Icon className="h-4 w-4" />
                       </div>
                       <h3 className="text-sm font-bold text-white tracking-tight">
@@ -128,13 +128,13 @@ export default function AdminPreviewMasterDataPage() {
                     </span>
                   </div>
 
-                  <p className="mt-3 text-xs text-slate-400 leading-relaxed">
+                  <p className="mt-3 text-xs text-[#9EB2DB] leading-relaxed">
                     {r.description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-800/80 pt-3">
-                  <span className="font-mono text-xs text-slate-300">
+                <div className="mt-5 flex items-center justify-between border-t border-[#011F65] pt-3">
+                  <span className="font-mono text-xs text-[#9EB2DB]">
                     {r.count} active entries (Preview)
                   </span>
 

@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
 const styles = {
-  admin: "border-purple-500/30 bg-purple-500/10 text-purple-300",
-  user: "border-slate-700 bg-slate-800/60 text-slate-300",
+  admin: "border-[#011F65] bg-[#020C47] text-[#2078CF]",
+  user: "border-[#011F65] bg-slate-800/60 text-[#9EB2DB]",
   success: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
   warning: "border-amber-500/30 bg-amber-500/10 text-amber-300",
   danger: "border-rose-500/30 bg-rose-500/10 text-rose-300",
-  neutral: "border-slate-700 bg-[#0d131f] text-slate-300",
+  neutral: "border-[#011F65] bg-[#000521] text-[#9EB2DB]",
 };
 
 export default function AdminStatusBadge({

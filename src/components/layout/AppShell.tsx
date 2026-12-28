@@ -47,7 +47,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
     setDrawerOpen(false);
   }, []);
 
-  // Native mobile gesture: edge-swipe from left to open drawer
   useEffect(() => {
     let edgeStartX = 0;
     let edgeStartY = 0;
@@ -63,7 +62,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
       const deltaX = e.changedTouches[0].clientX - edgeStartX;
       const deltaY = e.changedTouches[0].clientY - edgeStartY;
 
-      // Swipe right from left edge (within 28px) to open navigation drawer
       if (edgeStartX < 28 && deltaX > 50 && Math.abs(deltaY) < 60) {
         setDrawerOpen(true);
       }
@@ -78,7 +76,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Touch gesture on drawer to swipe left and dismiss
   const handleDrawerTouchStart = (e: React.TouchEvent) => {
     touchStartXRef.current = e.touches[0].clientX;
     touchStartYRef.current = e.touches[0].clientY;
@@ -89,7 +86,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
     const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
     const deltaY = e.changedTouches[0].clientY - touchStartYRef.current;
 
-    // Swipe left (>= 45px) with modest vertical movement closes the drawer
     if (deltaX < -45 && Math.abs(deltaY) < 90) {
       closeDrawer();
     }
@@ -150,13 +146,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
   }, [closeDrawer, drawerOpen]);
 
   return (
-    <div className="flex min-h-dvh h-dvh overflow-hidden bg-[#090d16] text-slate-100">
+    <div className="flex min-h-dvh h-dvh overflow-hidden bg-[#000521] text-[#F4F7FF]">
       {/* Desktop Persistent Sidebar */}
       <div className="hidden lg:block shrink-0">
         <Sidebar />
       </div>
 
-      {/* Mobile Drawer with Smooth Animated Entry and Exit + Touch Gestures */}
+      {/* Mobile Drawer */}
       {drawerMounted && (
         <div
           ref={drawerRef}
@@ -166,7 +162,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           aria-label="Navigation drawer"
         >
           <div
-            className={`ui-drawer-backdrop absolute inset-0 bg-slate-950/80 backdrop-blur-xs ${
+            className={`ui-drawer-backdrop absolute inset-0 bg-[#000521]/80 backdrop-blur-xs ${
               drawerOpen ? "ui-drawer-backdrop-enter" : "ui-drawer-backdrop-exit"
             }`}
             onClick={closeDrawer}
@@ -184,7 +180,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
               type="button"
               aria-label="Close navigation"
               onClick={closeDrawer}
-              className="ui-pressable min-h-[44px] min-w-[44px] flex items-center justify-center absolute right-3 top-3 z-10 rounded-lg border border-slate-700 bg-slate-900/90 p-2.5 text-slate-200 transition hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="ui-pressable min-h-[44px] min-w-[44px] flex items-center justify-center absolute right-3 top-3 z-10 rounded-full border border-[#011F65] bg-[#000521] p-2.5 text-[#9EB2DB] transition-colors hover:border-[#2078CF] hover:text-[#F4F7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2078CF]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -194,43 +190,41 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
       {/* Main Content Workspace Column */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Unified Top Command Header */}
-        <header className="flex h-14 shrink-0 items-center justify-between border-b border-slate-800/80 bg-[#0b0f1a] px-3 sm:px-6">
+        {/* Sticky Topbar */}
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-[#011F65] bg-[#020C47] px-3 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
-            {/* Mobile hamburger button - meets minimum 44x44px touch target */}
             <button
               ref={menuButtonRef}
               type="button"
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen(true)}
-              className="ui-pressable min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-slate-700 bg-[#121826] p-2.5 text-slate-300 transition hover:border-slate-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 lg:hidden touch-manipulation"
+              className="ui-pressable min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-[#011F65] bg-[#000521] p-2.5 text-[#9EB2DB] transition-colors hover:border-[#2078CF] hover:text-[#F4F7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2078CF] lg:hidden touch-manipulation"
             >
               <Menu className="h-5 w-5" />
             </button>
 
-            {/* Mobile Brand Indicator */}
             <div className="flex items-center gap-2 lg:hidden">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0E4EB2] text-[#F4F7FF]">
                 <Factory className="h-3.5 w-3.5" />
               </span>
-              <span className="font-bold text-sm tracking-tight text-white">Ricoz</span>
+              <span className="font-display font-bold text-sm tracking-tight text-[#F4F7FF]">
+                Ricoz
+              </span>
             </div>
 
-            {/* Breadcrumb Navigation */}
-            <div className="hidden sm:flex items-center gap-2 text-xs font-medium">
-              <span className="text-slate-400">Ricoz</span>
-              <span className="text-slate-400">/</span>
-              <span className="text-slate-100 font-semibold truncate transition-colors duration-150">
+            <div className="hidden sm:flex items-center gap-2 text-xs font-medium min-w-0">
+              <span className="text-[#9EB2DB]">Ricoz</span>
+              <span className="text-[#011F65]">/</span>
+              <span className="truncate font-semibold text-[#F4F7FF]">
                 {breadcrumb}
               </span>
             </div>
           </div>
 
-          {/* Right Header Status & Clerk Profile */}
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition-all duration-150">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-[#011F65] bg-[#000521] px-3 py-1 font-mono text-[11px] font-semibold text-[#2078CF]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2078CF]" />
               <span>Plant 01 Operational</span>
             </div>
 
@@ -238,8 +232,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        {/* Scrollable Page Body with App Router Smooth Content Transition */}
-        <main className="theme-scrollbar flex-1 overflow-y-auto p-3 sm:p-6 lg:p-8">
+        <main className="theme-scrollbar flex-1 overflow-y-auto bg-[#000521] p-3 sm:p-6 lg:p-8">
           <div key={pathname} className="ui-page-transition">
             {children}
           </div>

@@ -93,7 +93,7 @@ export default function AdminPreviewUsersPage() {
 
   const handleConfirmRoleChange = () => {
     toast("Action Disabled: Preview Mode is read-only. Live mutations are blocked.", {
-      icon: "🔒",
+      icon: "ðŸ”’",
       duration: 4000,
     });
     setRoleChangeTarget(null);
@@ -112,7 +112,7 @@ export default function AdminPreviewUsersPage() {
             variant="outline"
             size="sm"
             onClick={() => toast.success("Refreshed synthetic user directory")}
-            className="border-slate-800 bg-[#0c111e] text-slate-300 hover:text-white"
+            className="border-[#011F65] bg-[#020C47] text-[#9EB2DB] hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh Directory
@@ -121,13 +121,13 @@ export default function AdminPreviewUsersPage() {
       />
 
       {/* Filter and Search Bar */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-4 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-4 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="w-full sm:max-w-xs">
             <Input
               label=""
               aria-label="Search users"
-              placeholder="Filter by name, email, or ID…"
+              placeholder="Filter by name, email, or IDâ€¦"
               icon={Search}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -138,7 +138,7 @@ export default function AdminPreviewUsersPage() {
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="h-9.5 rounded-lg border border-slate-800 bg-[#0d131f] px-3 font-mono text-xs text-slate-300 focus:border-amber-500 focus:outline-none"
+              className="h-9.5 rounded-lg border border-[#011F65] bg-[#000521] px-3 font-mono text-xs text-[#9EB2DB] focus:border-amber-500 focus:outline-none"
             >
               <option value="all">All Roles</option>
               <option value="admin">Administrators</option>
@@ -148,7 +148,7 @@ export default function AdminPreviewUsersPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9.5 rounded-lg border border-slate-800 bg-[#0d131f] px-3 font-mono text-xs text-slate-300 focus:border-amber-500 focus:outline-none"
+              className="h-9.5 rounded-lg border border-[#011F65] bg-[#000521] px-3 font-mono text-xs text-[#9EB2DB] focus:border-amber-500 focus:outline-none"
             >
               <option value="all">All Verification</option>
               <option value="verified">Verified Email</option>
@@ -179,10 +179,10 @@ export default function AdminPreviewUsersPage() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0c111e] shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-[#011F65] bg-[#020C47] shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 bg-[#080d17] font-mono uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-[#011F65] bg-[#000521] font-mono uppercase tracking-wider text-[#9EB2DB]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">User</th>
                   <th className="px-4 py-3 font-semibold">Role</th>
@@ -191,19 +191,19 @@ export default function AdminPreviewUsersPage() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 font-mono">
+              <tbody className="divide-y divide-[#011F65]/60 font-mono">
                 {filteredUsers.map((u) => (
-                  <tr key={u._id} className="transition-colors hover:bg-[#0e1424]">
+                  <tr key={u._id} className="transition-colors hover:bg-[#020C47]">
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-[#121826] text-slate-300">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#011F65] bg-[#020C47] text-[#9EB2DB]">
                           <User className="h-3.5 w-3.5" />
                         </div>
                         <div className="min-w-0">
                           <span className="block font-semibold text-slate-200 truncate">
                             {u.username}
                           </span>
-                          <span className="block text-[11px] text-slate-400 truncate">
+                          <span className="block text-[11px] text-[#9EB2DB] truncate">
                             {u.email}
                           </span>
                         </div>
@@ -228,8 +228,8 @@ export default function AdminPreviewUsersPage() {
                       )}
                     </td>
 
-                    <td className="px-4 py-3.5 text-slate-400 text-[11px]">
-                      {u.createdAt ? formatDate(u.createdAt) : "—"}
+                    <td className="px-4 py-3.5 text-[#9EB2DB] text-[11px]">
+                      {u.createdAt ? formatDate(u.createdAt) : "â€”"}
                     </td>
 
                     <td className="px-4 py-3.5 text-right">
@@ -239,7 +239,7 @@ export default function AdminPreviewUsersPage() {
                           size="sm"
                           onClick={() => setSelectedUser(u)}
                           title="Inspect Profile"
-                          className="h-7 px-2 text-slate-300 hover:text-white"
+                          className="h-7 px-2 text-[#9EB2DB] hover:text-white"
                         >
                           <Eye className="h-3.5 w-3.5 mr-1" />
                           Inspect
@@ -250,7 +250,7 @@ export default function AdminPreviewUsersPage() {
                           size="sm"
                           onClick={() => setRoleChangeTarget(u)}
                           title="Modify Role"
-                          className="h-7 px-2 text-[11px] border-slate-800 bg-[#0d131f] text-slate-300 hover:text-white"
+                          className="h-7 px-2 text-[11px] border-[#011F65] bg-[#000521] text-[#9EB2DB] hover:text-white"
                         >
                           <KeyRound className="h-3 w-3 mr-1 text-amber-400" />
                           Role
@@ -263,8 +263,8 @@ export default function AdminPreviewUsersPage() {
             </table>
           </div>
 
-          <div className="border-t border-slate-800 bg-[#080d17] px-4 py-2.5 text-right">
-            <span className="font-mono text-[11px] text-slate-400">
+          <div className="border-t border-[#011F65] bg-[#000521] px-4 py-2.5 text-right">
+            <span className="font-mono text-[11px] text-[#9EB2DB]">
               Showing {filteredUsers.length} of {SYNTHETIC_USERS.length} accounts (Preview Sandbox)
             </span>
           </div>
@@ -279,35 +279,35 @@ export default function AdminPreviewUsersPage() {
           title="Account Profile Inspection (Preview)"
         >
           <div className="space-y-4 text-xs font-mono">
-            <div className="rounded-lg border border-slate-800 bg-[#080d17] p-4 space-y-3">
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-400">Database ID:</span>
-                <span className="text-slate-300 select-all">{selectedUser._id}</span>
+            <div className="rounded-lg border border-[#011F65] bg-[#000521] p-4 space-y-3">
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Database ID:</span>
+                <span className="text-[#9EB2DB] select-all">{selectedUser._id}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-400">Username:</span>
-                <span className="font-semibold text-white">{selectedUser.username || "—"}</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Username:</span>
+                <span className="font-semibold text-white">{selectedUser.username || "â€”"}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-400">Email Address:</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Email Address:</span>
                 <span className="font-semibold text-white">{selectedUser.email}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-400">Role Privilege:</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Role Privilege:</span>
                 <AdminStatusBadge variant={selectedUser.role === "admin" ? "admin" : "user"}>
                   {selectedUser.role.toUpperCase()}
                 </AdminStatusBadge>
               </div>
-              <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                <span className="text-slate-400">Email Verification:</span>
+              <div className="flex justify-between border-b border-[#011F65] pb-2">
+                <span className="text-[#9EB2DB]">Email Verification:</span>
                 <span className={selectedUser.isemailVerified ? "text-emerald-400 font-semibold" : "text-amber-400"}>
                   {selectedUser.isemailVerified ? "CONFIRMED" : "PENDING"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Registered At:</span>
-                <span className="text-slate-300">
-                  {selectedUser.createdAt ? formatDate(selectedUser.createdAt) : "—"}
+                <span className="text-[#9EB2DB]">Registered At:</span>
+                <span className="text-[#9EB2DB]">
+                  {selectedUser.createdAt ? formatDate(selectedUser.createdAt) : "â€”"}
                 </span>
               </div>
             </div>

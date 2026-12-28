@@ -25,7 +25,7 @@ export default function AdminPreviewSettingsPage() {
     setTimeout(() => {
       setIsSaving(false);
       toast("Action Disabled: Preview Mode is read-only. Live mutations are blocked.", {
-        icon: "🔒",
+        icon: "ðŸ”’",
         duration: 4000,
       });
     }, 400);
@@ -42,50 +42,50 @@ export default function AdminPreviewSettingsPage() {
       />
 
       {/* Security Architecture & Gate Parameters */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
         <div className="flex items-center gap-2">
           <Shield className="h-4 w-4 text-amber-400" />
           <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-300">
             Security &amp; Session Configuration
           </h2>
         </div>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-[#9EB2DB]">
           Environment-level authentication boundaries for the Private Admin Console.
         </p>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-lg border border-slate-800/80 bg-[#080d17] p-3.5">
+          <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
             <span className="font-mono text-[10px] uppercase text-slate-500 font-semibold block">
               Admin Access Gate
             </span>
             <span className="mt-1 block font-mono text-xs font-bold text-amber-400">
               PREVIEW MODE ACTIVE
             </span>
-            <p className="mt-1 text-[11px] text-slate-400">
+            <p className="mt-1 text-[11px] text-[#9EB2DB]">
               Safe read-only sandbox inspection
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-800/80 bg-[#080d17] p-3.5">
+          <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
             <span className="font-mono text-[10px] uppercase text-slate-500 font-semibold block">
               Cookie Protection
             </span>
-            <span className="mt-1 block font-mono text-xs font-bold text-purple-300">
+            <span className="mt-1 block font-mono text-xs font-bold text-[#2078CF]">
               HTTPONLY // SAME-SITE LAX
             </span>
-            <p className="mt-1 text-[11px] text-slate-400">
+            <p className="mt-1 text-[11px] text-[#9EB2DB]">
               Inaccessible to client JavaScript
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-800/80 bg-[#080d17] p-3.5">
+          <div className="rounded-lg border border-[#011F65] bg-[#000521] p-3.5">
             <span className="font-mono text-[10px] uppercase text-slate-500 font-semibold block">
               Session Signature
             </span>
             <span className="mt-1 block font-mono text-xs font-bold text-white">
               HMAC-SHA256
             </span>
-            <p className="mt-1 text-[11px] text-slate-400">
+            <p className="mt-1 text-[11px] text-[#9EB2DB]">
               8-hour cryptographic lifespan
             </p>
           </div>
@@ -93,7 +93,7 @@ export default function AdminPreviewSettingsPage() {
       </div>
 
       {/* Backend Link Status */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Server className="h-4 w-4 text-amber-400" />
@@ -105,17 +105,17 @@ export default function AdminPreviewSettingsPage() {
             variant="outline"
             size="sm"
             onClick={() => toast.success("Endpoint ping successful: 14ms (Simulated)")}
-            className="border-slate-800 bg-[#080d17] text-xs text-slate-300"
+            className="border-[#011F65] bg-[#000521] text-xs text-[#9EB2DB]"
           >
             <RefreshCw className="h-3 w-3 mr-1" />
             Test Link
           </Button>
         </div>
 
-        <div className="mt-4 rounded-lg border border-slate-800/80 bg-[#080d17] p-4">
+        <div className="mt-4 rounded-lg border border-[#011F65] bg-[#000521] p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <span className="font-mono text-xs font-semibold text-slate-300">
+              <span className="font-mono text-xs font-semibold text-[#9EB2DB]">
                 NEXT_PUBLIC_BACKEND_URL:
               </span>
               <p className="font-mono text-xs text-amber-300 mt-0.5">
@@ -128,21 +128,21 @@ export default function AdminPreviewSettingsPage() {
               </span>
             </div>
           </div>
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-[#9EB2DB]">
             Diagnostics response: Visual demonstration mode is fully operational.
           </p>
         </div>
       </div>
 
       {/* Organization Metadata Form */}
-      <div className="rounded-xl border border-slate-800 bg-[#0c111e] p-6 shadow-sm">
+      <div className="rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-sm">
         <div className="flex items-center gap-2">
           <Globe className="h-4 w-4 text-amber-400" />
           <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-300">
             Plant &amp; Facility Metadata
           </h2>
         </div>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-[#9EB2DB]">
           Manufacturing organization identity and dispatch contact endpoints.
         </p>
 
@@ -183,7 +183,7 @@ export default function AdminPreviewSettingsPage() {
                 setPlantName("Ricoz Manufacturing Facility #1");
                 setPlantCode("MFG-US-EAST");
                 setContactEmail("ops@ricoz.mfg");
-                toast("Reset to defaults", { icon: "↩️" });
+                toast("Reset to defaults", { icon: "â†©ï¸" });
               }}
             >
               Reset

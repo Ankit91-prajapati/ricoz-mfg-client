@@ -52,7 +52,7 @@ export default function ProductForm({ initial = EMPTY, submitLabel, onSubmit }: 
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6 rounded-xl border border-slate-800/90 bg-[#0c111e] p-6 shadow-xl sm:p-7">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6 rounded-xl border border-[#011F65] bg-[#020C47] p-6 shadow-xl sm:p-7">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <Input label="Product name" placeholder="e.g. Steel Rod 10mm" value={form.name}
@@ -64,7 +64,7 @@ export default function ProductForm({ initial = EMPTY, submitLabel, onSubmit }: 
 
         <Select label="Type" value={form.type} onChange={(e) => update("type", e.target.value as ProductInput["type"])}
           error={errors.type}>
-          <option value="" disabled>Select type…</option>
+          <option value="" disabled>Select typeâ€¦</option>
           {PRODUCT_TYPES.map((t) => (
             <option key={t.value} value={t.value}>{t.label}</option>
           ))}
@@ -81,15 +81,15 @@ export default function ProductForm({ initial = EMPTY, submitLabel, onSubmit }: 
         <div className="flex items-end">
           <label className="flex h-11 cursor-pointer items-center gap-3 text-sm font-medium text-slate-200">
             <input type="checkbox" checked={form.isActive} onChange={(e) => update("isActive", e.target.checked)}
-              className="h-4 w-4 rounded border-slate-600 bg-[#090d16] accent-blue-600" />
+              className="h-4 w-4 rounded border-slate-600 bg-[#000521] accent-blue-600" />
             Active
           </label>
         </div>
       </div>
 
-      <div className="flex flex-col-reverse gap-3 border-t border-slate-800/80 pt-6 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#011F65] pt-6 sm:flex-row sm:justify-end">
         <Link href="/products"
-          className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-700 bg-[#0f1523] px-5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-white transition">
+          className="inline-flex h-11 items-center justify-center rounded-lg border border-[#011F65] bg-[#0f1523] px-5 text-sm font-medium text-slate-200 hover:bg-[#011F65]/60 hover:text-white transition">
           Cancel
         </Link>
         <Button type="submit" loading={submitting} className="sm:w-auto sm:px-8">
