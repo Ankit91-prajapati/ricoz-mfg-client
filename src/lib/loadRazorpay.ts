@@ -1,4 +1,4 @@
-const RAZORPAY_SCRIPT_URL = process.env.RAZORPAY_SCRIPT_URL;
+const RAZORPAY_SCRIPT_URL = process.env.RAZORPAY_SCRIPT_URL as string|undifined;
 
 export interface RazorpaySuccessResponse {
   razorpay_order_id: string;
